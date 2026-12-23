@@ -1,0 +1,244 @@
+.aboutSection {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+}
+
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.65rem;
+}
+
+.aboutTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+}
+
+.introGridWithPhoto {
+  grid-template-columns: 260px 1fr;
+}
+
+.portraitWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.aboutImage {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 9999px;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 1.03rem;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  max-width: 68ch;
+  margin: 0 auto;
+}
+
+.introGridWithPhoto .aboutContent {
+  margin: 0;
+}
+
+.aboutContent p {
+  margin: 0;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 1.25rem;
+}
+
+.bulletList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bulletList li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+}
+
+.bulletList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 6px;
+  height: 1.5px;
+  background-color: var(--accent);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+}
+
+.contactCard {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.contactHeading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 0.6rem;
+}
+
+.contactText {
+  color: var(--ink-secondary);
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+}
+
+.emailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.emailBtn:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.linksList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.linkCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.linkCard:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.linkLabel {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.linkHandle {
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 768px) {
+  .aboutSection {
+    padding: 2.75rem 1.25rem 1.5rem;
+  }
+
+  .introGridWithPhoto,
+  .detailsGrid,
+  .contactCard {
+    grid-template-columns: 1fr;
+  }
+
+  .contactCard {
+    padding: 1.75rem;
+  }
+}

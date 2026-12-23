@@ -1,0 +1,107 @@
+.footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  margin-top: 5rem;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2.25rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+
+.brandSub {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.75rem;
+}
+
+.location {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.colHeading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.linkList a {
+  text-decoration: none;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.linkList a:hover {
+  color: var(--accent);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.cmsLink {
+  text-decoration: none;
+  color: var(--ink-muted);
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cmsLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2.5rem 1.25rem 1.75rem;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

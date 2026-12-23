@@ -1,0 +1,26 @@
+{
+  "order": 8,
+  "featured": true,
+  "title": "Tsuki",
+  "description": "Kamalpokhari, Lalitpur",
+  "year": 2025,
+  "tags": [
+    "Commercial",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/tsuki/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Post-Construction",
+      "text": "Completed interior featuring fluted sage millwork, backlit crescent signage, and organic arched mirror detailing.",
+      "image": "/images/portfolio/projects/tsuki/section-1.jpg",
+      "layout": "text-right"
+    },
+    {
+      "heading": "During Construction",
+      "text": "Site execution and custom joinery work in progress during the build-out phase.",
+      "image": "/images/portfolio/projects/tsuki/section-2.jpg",
+      "layout": "text-left"
+    }
+  ]
+}

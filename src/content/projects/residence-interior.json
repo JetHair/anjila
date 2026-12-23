@@ -1,0 +1,32 @@
+{
+  "order": 2,
+  "featured": false,
+  "title": "Residence Interior",
+  "description": "Khumaltar, Nepal",
+  "year": 2025,
+  "tags": [
+    "Residential",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/residence-interior/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Bedroom & Sitting Room",
+      "text": "Sitting room integrated with the bedroom in calm neutral tones and warm drapery.",
+      "image": "/images/portfolio/projects/residence-interior/section-1.jpg",
+      "layout": "text-right"
+    },
+    {
+      "heading": "Living Room",
+      "text": "Living Room designed for everyday comfort with balanced natural and ambient lighting.",
+      "image": "/images/portfolio/projects/residence-interior/section-2.jpg",
+      "layout": "text-left"
+    },
+    {
+      "heading": "Kitchen",
+      "text": "Functional contemporary kitchen with clean cabinetry and understated materiality.",
+      "image": "/images/portfolio/projects/residence-interior/section-3.jpg",
+      "layout": "text-right"
+    }
+  ]
+}

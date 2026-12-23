@@ -1,0 +1,46 @@
+---
+import styles from '../styles/ArtworkCard.module.css';
+import {
+  formatTags,
+  getImageDimensions,
+  resolveMedia,
+  withBase,
+} from '../data/site';
+
+interface Props {
+  slug: string;
+  title: string;
+  year: number;
+  tags: string[];
+  image?: string | null;
+  imageUrl?: string | null;
+}
+
+const { slug, title, year, tags, image, imageUrl } = Astro.props;
+const imageSrc = resolveMedia(image, imageUrl);
+const dims = await getImageDimensions(image);
+const cleanTags = formatTags(tags);
+---
+
+<a href={withBase(`/artworks/${slug}/`)} class={styles.cardLink}>
+  <article class={styles.card}>
+    <div class={styles.imageContainer}>
+      <img
+        src={imageSrc}
+        alt={title}
+        class={styles.image}
+        width={dims?.width}
+        height={dims?.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class={styles.overlay}>
+      <h3 class={styles.title}>{title}</h3>
+      <p class={styles.meta}>
+        {year}
+        {cleanTags.length > 0 && ` • ${cleanTags.join(' / ')}`}
+      </p>
+    </div>
+  </article>
+</a>

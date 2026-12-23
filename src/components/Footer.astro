@@ -1,0 +1,57 @@
+---
+import styles from '../styles/Footer.module.css';
+import { getSiteSettings, withBase } from '../data/site';
+
+const settings = await getSiteSettings();
+const year = new Date().getFullYear();
+---
+
+<footer class={styles.footer}>
+  <div class={styles.container}>
+    <div class={styles.top}>
+      <div>
+        <p class={styles.brandName}>{settings.siteTitle}</p>
+        <p class={styles.brandSub}>{settings.siteSubtitle}</p>
+        {settings.about.location && <p class={styles.location}>{settings.about.location}</p>}
+      </div>
+
+      <div>
+        <p class={styles.colHeading}>Navigation</p>
+        <ul class={styles.linkList}>
+          <li><a href={withBase('/')}>Home</a></li>
+          <li><a href={withBase('/projects/')}>Projects</a></li>
+          <li><a href={withBase('/artworks/')}>Artworks</a></li>
+          <li><a href={withBase('/about/')}>About & Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class={styles.colHeading}>Links</p>
+        <ul class={styles.linkList}>
+          {
+            settings.about.email && (
+              <li>
+                <a href={`mailto:${settings.about.email}`}>{settings.about.email}</a>
+              </li>
+            )
+          }
+          {
+            settings.links.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                  {link.handle ? ` — ${link.handle}` : ''}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class={styles.bottom}>
+      <span>© {year} {settings.siteTitle}. All rights reserved.</span>
+      <a href={withBase('/admin/')} class={styles.cmsLink}>Portfolio CMS</a>
+    </div>
+  </div>
+</footer>

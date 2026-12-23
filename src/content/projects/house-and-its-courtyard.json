@@ -1,0 +1,20 @@
+{
+  "order": 1,
+  "featured": false,
+  "title": "House and its Courtyard",
+  "description": "Residential courtyard design",
+  "year": 2025,
+  "tags": [
+    "Residential",
+    "Architecture"
+  ],
+  "coverImage": "/images/portfolio/projects/house-and-its-courtyard/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Semi-Open Courtyard",
+      "text": "House Type 2 — a warm residential design anchored by a semi-open courtyard that invites daylight and natural ventilation into the living spaces.",
+      "image": "/images/portfolio/projects/house-and-its-courtyard/section-1.jpg",
+      "layout": "text-right"
+    }
+  ]
+}

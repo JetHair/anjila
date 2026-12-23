@@ -1,0 +1,20 @@
+{
+  "order": 7,
+  "featured": false,
+  "title": "Valley Towards Resilience",
+  "description": "Neighborhood planning — Kageshwori Manohara, Nepal",
+  "year": 2023,
+  "tags": [
+    "Urban Planning",
+    "Academic"
+  ],
+  "coverImage": "/images/portfolio/projects/valley-towards-resilience/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Kageshwori Manohara, Nepal",
+      "text": "An academic neighborhood planning study exploring climate-resilient housing clusters, walkable courtyards, and community open spaces in Kageshwori Manohara.",
+      "image": null,
+      "layout": "full-width"
+    }
+  ]
+}

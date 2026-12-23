@@ -1,0 +1,106 @@
+---
+import styles from '../styles/Lightbox.module.css';
+---
+
+<dialog
+  id="portfolio-lightbox"
+  class={styles.dialog}
+  aria-label="Image viewer"
+>
+  <div class={styles.stage} id="lightbox-stage">
+    <button
+      type="button"
+      id="lightbox-close"
+      class={styles.closeBtn}
+      aria-label="Close image viewer"
+    >
+      ×
+    </button>
+
+    <button
+      type="button"
+      id="lightbox-prev"
+      class={`${styles.navBtn} ${styles.prevBtn}`}
+      aria-label="Previous image"
+    >
+      ‹
+    </button>
+
+    <figure class={styles.figure}>
+      <img id="lightbox-img" alt="" class={styles.image} />
+      <figcaption class={styles.captionBar}>
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter" class={styles.counter}></span>
+      </figcaption>
+    </figure>
+
+    <button
+      type="button"
+      id="lightbox-next"
+      class={`${styles.navBtn} ${styles.nextBtn}`}
+      aria-label="Next image"
+    >
+      ›
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('portfolio-lightbox') as HTMLDialogElement | null;
+  const stage = document.getElementById('lightbox-stage');
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lightbox-caption');
+  const counterEl = document.getElementById('lightbox-counter');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  const triggers = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-lightbox-src]'),
+  );
+
+  if (dialog && stage && imgEl && captionEl && counterEl && closeBtn && prevBtn && nextBtn && triggers.length > 0) {
+    let currentIndex = 0;
+
+    const render = (index: number) => {
+      currentIndex = (index + triggers.length) % triggers.length;
+      const trigger = triggers[currentIndex];
+      const src = trigger.dataset.lightboxSrc || '';
+      const caption = trigger.dataset.lightboxCaption || '';
+      imgEl.src = src;
+      imgEl.alt = caption || 'Portfolio image';
+      captionEl.textContent = caption;
+      counterEl.textContent =
+        triggers.length > 1 ? `${currentIndex + 1} / ${triggers.length}` : '';
+      prevBtn.hidden = triggers.length <= 1;
+      nextBtn.hidden = triggers.length <= 1;
+    };
+
+    const openAt = (index: number) => {
+      render(index);
+      if (!dialog.open) dialog.showModal();
+    };
+
+    triggers.forEach((trigger, idx) => {
+      trigger.addEventListener('click', () => openAt(idx));
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    prevBtn.addEventListener('click', () => render(currentIndex - 1));
+    nextBtn.addEventListener('click', () => render(currentIndex + 1));
+
+    stage.addEventListener('click', (e) => {
+      if (e.target === stage) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' && triggers.length > 1) {
+        e.preventDefault();
+        render(currentIndex - 1);
+      } else if (e.key === 'ArrowRight' && triggers.length > 1) {
+        e.preventDefault();
+        render(currentIndex + 1);
+      }
+    });
+  }
+</script>

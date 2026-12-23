@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import styles from '../styles/About.module.css';
+import { getSiteSettings, resolveMedia } from '../data/site';
+
+const settings = await getSiteSettings();
+const { about, links } = settings;
+const portraitSrc = resolveMedia(about.portraitImage, about.portraitImageUrl);
+---
+
+<Layout
+  title="About"
+  description={about.tagline || settings.siteDescription}
+>
+  <section class={styles.aboutSection}>
+    <header class={styles.header}>
+      <p class={styles.eyebrow}>{about.location || 'Architect & Designer'}</p>
+      <h1 class={styles.aboutTitle}>{about.heading}</h1>
+      {about.tagline && <p class={styles.tagline}>{about.tagline}</p>}
+    </header>
+
+    <div
+      class={`${styles.introGrid} ${portraitSrc ? styles.introGridWithPhoto : ''}`}
+    >
+      {
+        portraitSrc && (
+          <div class={styles.portraitWrap}>
+            <img
+              src={portraitSrc}
+              alt={settings.siteTitle}
+              class={styles.aboutImage}
+            />
+          </div>
+        )
+      }
+
+      {
+        about.paragraphs.length > 0 && (
+          <div class={styles.aboutContent}>
+            {about.paragraphs.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      (about.disciplines.length > 0 || about.tools.length > 0) && (
+        <div class={styles.detailsGrid}>
+          {about.disciplines.length > 0 && (
+            <div class={styles.panel}>
+              <h2 class={styles.panelTitle}>Focus & Disciplines</h2>
+              <ul class={styles.bulletList}>
+                {about.disciplines.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {about.tools.length > 0 && (
+            <div class={styles.panel}>
+              <h2 class={styles.panelTitle}>Design Tools</h2>
+              <div class={styles.chipList}>
+                {about.tools.map((tool) => (
+                  <span class={styles.chip}>{tool}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    <div class={styles.contactCard}>
+      <div>
+        <h2 class={styles.contactHeading}>Inquiries & Collaboration</h2>
+        <p class={styles.contactText}>
+          Available for residential architecture, interior design commissions,
+          and creative collaborations{about.location ? ` based in ${about.location}` : ''}.
+        </p>
+        {
+          about.email && (
+            <a href={`mailto:${about.email}`} class={styles.emailBtn}>
+              {about.email} <span aria-hidden="true">→</span>
+            </a>
+          )
+        }
+      </div>
+
+      {
+        links.length > 0 && (
+          <div class={styles.linksList}>
+            {links.map((link) => (
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={styles.linkCard}
+              >
+                <span class={styles.linkLabel}>{link.label}</span>
+                <span class={styles.linkHandle}>
+                  {link.handle || link.url} ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

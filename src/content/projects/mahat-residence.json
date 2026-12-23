@@ -1,0 +1,32 @@
+{
+  "order": 5,
+  "featured": true,
+  "title": "Mahat Residence",
+  "description": "Dang, Nepal",
+  "year": 2025,
+  "tags": [
+    "Residential",
+    "Architecture"
+  ],
+  "coverImage": "/images/portfolio/projects/mahat-residence/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Elevation",
+      "text": "The residence is designed to present a neoclassical elevation paired with contemporary elements. Per the client’s request, a circular window introduces contrast and focal balance to the facade.",
+      "image": "/images/portfolio/projects/mahat-residence/section-1.jpg",
+      "layout": "text-right"
+    },
+    {
+      "heading": "Plan",
+      "text": "The floor plan incorporates neoclassical spatial proportions with a sculptural circular staircase and careful Vastu orientation tailored to the client’s requirements.",
+      "image": "/images/portfolio/projects/mahat-residence/section-2.jpg",
+      "layout": "text-left"
+    },
+    {
+      "heading": "Upper Floor Layout",
+      "text": "",
+      "image": "/images/portfolio/projects/mahat-residence/section-3.jpg",
+      "layout": "full-width"
+    }
+  ]
+}

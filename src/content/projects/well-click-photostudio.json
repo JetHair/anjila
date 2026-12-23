@@ -1,0 +1,26 @@
+{
+  "order": 12,
+  "featured": false,
+  "title": "Well Click Photostudio",
+  "description": "New Baneshwor, Kathmandu",
+  "year": 2026,
+  "tags": [
+    "Commercial",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/well-click-photostudio/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Design",
+      "text": "Designed within a 1,765 sq. ft. footprint, Well Click Studio functions as a multifunctional space integrating both office operations and photography zones. The studio incorporates flexible photography corners with varied backdrops, allowing the space to adapt seamlessly to different photoshoot requirements.",
+      "image": null,
+      "layout": "full-width"
+    },
+    {
+      "heading": "Floor Plan",
+      "text": "The floor plan is organized around two primary functional zones — the office area and the studio area — supported by ancillary spaces that enhance daily workflow and spatial efficiency.",
+      "image": "/images/portfolio/projects/well-click-photostudio/section-2.jpg",
+      "layout": "text-right"
+    }
+  ]
+}

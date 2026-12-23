@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import styles from '../../styles/ArtworkPage.module.css';
+
+const artworks = (await getCollection('artworks')).sort((a, b) => {
+  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+  if (orderA !== orderB) return orderA - orderB;
+  return b.data.year - a.data.year;
+});
+---
+
+<Layout
+  title="Artworks"
+  description="Paintings and illustrations by Anjila Khadka — visual studies in oil, color, and atmosphere."
+>
+  <div class={styles.artworkContainer}>
+    <header class={styles.header}>
+      <p class={styles.eyebrow}>Studio Studies</p>
+      <h1 class={styles.title}>Artworks</h1>
+      <p class={styles.subtitle}>
+        Paintings and illustrations exploring color, quiet storytelling, and atmosphere.
+      </p>
+    </header>
+
+    <div class={styles.artworkGrid}>
+      {
+        artworks.map((artwork) => (
+          <ArtworkCard
+            slug={artwork.id}
+            title={artwork.data.title}
+            year={artwork.data.year}
+            tags={artwork.data.tags}
+            image={artwork.data.image}
+            imageUrl={artwork.data.imageUrl}
+          />
+        ))
+      }
+    </div>
+  </div>
+</Layout>

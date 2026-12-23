@@ -1,0 +1,7 @@
+.devenv*
+node_modules/
+dist/
+.astro/
+.env*
+.direnv
+.pre-commit-config.yaml

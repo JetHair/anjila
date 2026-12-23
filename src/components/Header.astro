@@ -1,0 +1,107 @@
+---
+import styles from '../styles/Header.module.css';
+import { getSiteSettings, normalizePath, withBase } from '../data/site';
+
+const settings = await getSiteSettings();
+const currentPath = normalizePath(Astro.url.pathname);
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Artworks', href: '/artworks' },
+  { label: 'About', href: '/about' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class={styles.header}>
+  <div class={styles.container}>
+    <a href={withBase('/')} class={styles.logo}>
+      <span class={styles.logoName}>{settings.siteTitle}</span>
+      <span class={styles.logoSub}>{settings.siteSubtitle}</span>
+    </a>
+
+    <button
+      id="nav-hamburger"
+      class={styles.hamburger}
+      data-open-class={styles.open}
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      type="button"
+    >
+      <span class={styles.bar}></span>
+      <span class={styles.bar}></span>
+      <span class={styles.bar}></span>
+    </button>
+
+    <div
+      id="nav-backdrop"
+      class={styles.backdrop}
+      data-visible-class={styles.visible}
+      aria-hidden="true"
+    >
+    </div>
+
+    <nav
+      id="nav-menu"
+      class={styles.nav}
+      data-active-class={styles.active}
+      aria-label="Main navigation"
+    >
+      {
+        navItems.map((item) => (
+          <a
+            href={withBase(item.href)}
+            class={styles.navLink}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const hamburger = document.getElementById('nav-hamburger');
+  const navMenu = document.getElementById('nav-menu');
+  const backdrop = document.getElementById('nav-backdrop');
+
+  if (hamburger && navMenu && backdrop) {
+    const openClass = hamburger.dataset.openClass || '';
+    const activeClass = navMenu.dataset.activeClass || '';
+    const visibleClass = backdrop.dataset.visibleClass || '';
+
+    const setMenuState = (open: boolean) => {
+      if (openClass) hamburger.classList.toggle(openClass, open);
+      if (activeClass) navMenu.classList.toggle(activeClass, open);
+      if (visibleClass) backdrop.classList.toggle(visibleClass, open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+      setMenuState(!isOpen);
+    });
+
+    backdrop.addEventListener('click', () => setMenuState(false));
+
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
+        hamburger.focus();
+      }
+    });
+  }
+</script>

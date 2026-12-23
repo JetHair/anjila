@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../data/site';
+---
+
+<Layout title="Page Not Found">
+  <section
+    style="max-width: 600px; margin: 6rem auto; padding: 0 2rem; text-align: center;"
+  >
+    <p
+      style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem;"
+    >
+      404
+    </p>
+    <h1
+      style="font-family: var(--font-display); font-size: 2.75rem; font-weight: 500; margin: 0 0 1rem;"
+    >
+      Page Not Found
+    </h1>
+    <p style="color: var(--ink-secondary); margin: 0 0 2rem;">
+      The page you are looking for does not exist or may have been moved.
+    </p>
+    <a
+      href={withBase('/')}
+      style="display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 0.75rem 1.65rem; border-radius: 9999px; font-weight: 600; font-size: 0.92rem;"
+    >
+      Return Home
+    </a>
+  </section>
+</Layout>

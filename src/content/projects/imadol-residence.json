@@ -1,0 +1,38 @@
+{
+  "order": 6,
+  "featured": true,
+  "title": "Imadol Residence",
+  "description": "Imadol, Lalitpur",
+  "year": 2025,
+  "tags": [
+    "Residential",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/imadol-residence/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Overview",
+      "text": "This residence is designed on a site in Imadol, Lalitpur with a total site area of 1,134 sq. ft. It is a three-and-a-half-story residence with the ground floor designed for rental use and the upper floors tailored for a family of five.",
+      "image": null,
+      "layout": "full-width"
+    },
+    {
+      "heading": "Living Room",
+      "text": "The interior takes a modern approach with a focus on maximizing function within compact proportions. The color palette for the living room centers on layered shades of white.",
+      "image": "/images/portfolio/projects/imadol-residence/section-2.jpg",
+      "layout": "text-left"
+    },
+    {
+      "heading": "Dining Room",
+      "text": "The dining space focuses on a simple, uncluttered outlook connected smoothly with the living zone.",
+      "image": "/images/portfolio/projects/imadol-residence/section-3.jpg",
+      "layout": "text-right"
+    },
+    {
+      "heading": "Bedroom",
+      "text": "There are six bedrooms in total across this residence. This second-floor bedroom is composed around a soft, restful color palette.",
+      "image": "/images/portfolio/projects/imadol-residence/section-4.jpg",
+      "layout": "text-left"
+    }
+  ]
+}

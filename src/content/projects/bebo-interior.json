@@ -1,0 +1,32 @@
+{
+  "order": 4,
+  "featured": true,
+  "title": "Bebo Interior",
+  "description": "Bungamati, Nepal",
+  "year": 2026,
+  "tags": [
+    "Commercial",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/bebo-interior/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Plan",
+      "text": "The interior for the Bebo shop is designed to incorporate dedicated display spaces for traditional footwear. What makes this space distinct is the goal of making it inviting for contemporary visitors while taking traditional motifs as the core design approach. Vibrant colors introduce character and visual interest without competing with the products, allowing them to remain the primary focus of the space.",
+      "image": "/images/portfolio/projects/bebo-interior/section-1.jpg",
+      "layout": "text-right"
+    },
+    {
+      "heading": "Reception Area",
+      "text": "Pine green and textured muted raspberry are used for the majority of the display shelves, accented with arched niches and brass framing.",
+      "image": "/images/portfolio/projects/bebo-interior/section-2.jpg",
+      "layout": "text-left"
+    },
+    {
+      "heading": "View from Reception",
+      "text": "To balance the vibrant pine green and raspberry palette, soft off-whites and warm indirect lighting anchor the retail floor.",
+      "image": "/images/portfolio/projects/bebo-interior/section-3.jpg",
+      "layout": "text-right"
+    }
+  ]
+}

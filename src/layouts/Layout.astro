@@ -1,0 +1,79 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSiteSettings, resolveMedia, withBase } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  hideFooter?: boolean;
+}
+
+const settings = await getSiteSettings();
+const {
+  title,
+  description = settings.siteDescription,
+  ogImage,
+  hideFooter = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${settings.siteTitle}` : settings.siteTitle;
+const defaultOgImage = resolveMedia(
+  settings.hero.backgroundImage,
+  settings.hero.backgroundImageUrl,
+);
+const resolvedOgImage = ogImage || defaultOgImage;
+const absoluteOgImage =
+  resolvedOgImage && Astro.site
+    ? new URL(resolvedOgImage, Astro.site).toString()
+    : resolvedOgImage;
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+    <link rel="icon" href={withBase('/image.png')} />
+    <link rel="apple-touch-icon" href={withBase('/image.png')} />
+    <link rel="manifest" href={withBase('/manifest.json')} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <div id="root">
+      <Header />
+      <main id="main-content">
+        <slot />
+      </main>
+      {!hideFooter && <Footer />}
+    </div>
+  </body>
+</html>

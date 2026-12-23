@@ -1,0 +1,115 @@
+backend:
+  name: github
+  repo: JetHair/anjila
+  branch: main
+
+media_folder: "public/images/portfolio"
+public_folder: "/images/portfolio"
+
+collections:
+  - name: "projects"
+    label: "Projects"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Project Title", name: "title", widget: "string" }
+      - { label: "Location / Short Summary", name: "description", widget: "text", required: false, default: "" }
+      - { label: "Year", name: "year", widget: "number", value_type: "int", min: 1990, max: 2100 }
+      - { label: "Featured on Homepage", name: "featured", widget: "boolean", required: false, default: false }
+      - { label: "Display Order (Lower shows first)", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false, field: { label: "Tag", name: "tag", widget: "string" } }
+      - { label: "Cover Image (Drag & Drop Upload)", name: "coverImage", widget: "image", required: false }
+      - { label: "Or External Cover Image URL (Optional)", name: "coverImageUrl", widget: "string", required: false }
+      - label: "Content Sections"
+        name: "contentSections"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Section Heading", name: "heading", widget: "string", required: false }
+          - { label: "Description Text", name: "text", widget: "text", required: false }
+          - { label: "Section Image (Drag & Drop Upload)", name: "image", widget: "image", required: false }
+          - { label: "Or External Section Image URL (Optional)", name: "imageUrl", widget: "string", required: false }
+          - label: "Section Layout"
+            name: "layout"
+            widget: "select"
+            default: "full-width"
+            options:
+              - { label: "Full Width", value: "full-width" }
+              - { label: "Text Left / Image Right", value: "text-left" }
+              - { label: "Text Right / Image Left", value: "text-right" }
+
+  - name: "artworks"
+    label: "Artworks"
+    folder: "src/content/artworks"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Artwork Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false, default: "" }
+      - { label: "Year", name: "year", widget: "number", value_type: "int", min: 1990, max: 2100 }
+      - { label: "Display Order (Lower shows first)", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false, field: { label: "Tag", name: "tag", widget: "string" } }
+      - { label: "Artwork Image (Drag & Drop Upload)", name: "image", widget: "image", required: false }
+      - { label: "Or External Artwork Image URL (Optional)", name: "imageUrl", widget: "string", required: false }
+
+  - name: "settings"
+    label: "About, Links & Site Settings"
+    files:
+      - name: "site"
+        label: "About Section, Links & Homepage Hero"
+        file: "src/content/settings/site.json"
+        extension: "json"
+        format: "json"
+        fields:
+          - { label: "Site Title", name: "siteTitle", widget: "string", default: "Anjila Khadka" }
+          - { label: "Site Subtitle", name: "siteSubtitle", widget: "string", default: "Architecture & Interior Design" }
+          - { label: "SEO Meta Description", name: "siteDescription", widget: "text" }
+
+          - label: "Homepage Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "title", widget: "string" }
+              - { label: "Hero Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Hero Background Image (Drag & Drop Upload)", name: "backgroundImage", widget: "image", required: false }
+              - { label: "Or External Hero Image URL (Optional)", name: "backgroundImageUrl", widget: "string", required: false }
+
+          - label: "About Section"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "About Heading", name: "heading", widget: "string", default: "About Anjila Khadka" }
+              - { label: "Short Tagline", name: "tagline", widget: "text", required: false }
+              - { label: "Portrait Image (Drag & Drop Upload)", name: "portraitImage", widget: "image", required: false }
+              - { label: "Or External Portrait URL (Optional)", name: "portraitImageUrl", widget: "string", required: false }
+              - label: "Bio Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                required: false
+                field: { label: "Paragraph", name: "paragraph", widget: "text" }
+              - label: "Focus & Disciplines"
+                name: "disciplines"
+                widget: "list"
+                required: false
+                field: { label: "Discipline", name: "discipline", widget: "string" }
+              - label: "Design Tools"
+                name: "tools"
+                widget: "list"
+                required: false
+                field: { label: "Tool", name: "tool", widget: "string" }
+              - { label: "Location", name: "location", widget: "string", required: false }
+              - { label: "Contact Email", name: "email", widget: "string", required: false }
+
+          - label: "Social & External Links"
+            name: "links"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Link Label (e.g. Instagram, LinkedIn, Behance)", name: "label", widget: "string" }
+              - { label: "URL (https://...)", name: "url", widget: "string" }
+              - { label: "Display Handle / Subtitle (Optional)", name: "handle", widget: "string", required: false }

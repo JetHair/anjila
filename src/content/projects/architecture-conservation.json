@@ -1,0 +1,20 @@
+{
+  "order": 10,
+  "featured": false,
+  "title": "Architecture Conservation",
+  "description": "Conservation of Guitol, Lalitpur",
+  "year": 2023,
+  "tags": [
+    "Conservation",
+    "Academic"
+  ],
+  "coverImage": "/images/portfolio/projects/architecture-conservation/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Conservation of Guitol, Lalitpur",
+      "text": "This project addresses the impacts of both natural and human-made disasters, focusing on resilience building, structural longevity, and the creation of safe, context-sensitive spaces. It incorporates adaptive reuse and preservation strategies to enhance architectural integrity and disaster preparedness, while proposing the development of a disaster relief shelter at Guita.",
+      "image": null,
+      "layout": "full-width"
+    }
+  ]
+}

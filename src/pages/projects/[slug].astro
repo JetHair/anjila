@@ -1,0 +1,209 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import styles from '../../styles/ProjectDetail.module.css';
+import {
+  formatTags,
+  getImageDimensions,
+  resolveMedia,
+  withBase,
+} from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => {
+    const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+    if (orderA !== orderB) return orderA - orderB;
+    return b.data.year - a.data.year;
+  });
+
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { data } = project;
+const coverSrc = resolveMedia(data.coverImage, data.coverImageUrl);
+const coverDims = await getImageDimensions(data.coverImage);
+const cleanTags = formatTags(data.tags);
+
+const nonEmptySections = await Promise.all(
+  data.contentSections
+    .filter(
+      (sec) =>
+        Boolean(sec.heading?.trim()) ||
+        Boolean(sec.text?.trim()) ||
+        Boolean(sec.image?.trim()) ||
+        Boolean(sec.imageUrl?.trim()),
+    )
+    .map(async (sec) => {
+      const imgSrc = resolveMedia(sec.image, sec.imageUrl);
+      const dims = await getImageDimensions(sec.image);
+      return { ...sec, imgSrc, dims };
+    }),
+);
+
+function getLayoutClass(layout: string, hasImage: boolean, hasText: boolean) {
+  if (!hasImage || !hasText) return styles.fullWidth;
+  if (layout === 'text-left') return styles.textLeft;
+  if (layout === 'text-right') return styles.textRight;
+  return styles.fullWidth;
+}
+---
+
+<Layout
+  title={data.title}
+  description={
+    data.description
+      ? `${data.title} (${data.year}) — ${data.description}`
+      : `${data.title} (${data.year}) — Architectural project by Anjila Khadka`
+  }
+  ogImage={coverSrc}
+>
+  <article class={styles.detailContainer}>
+    <a href={withBase('/projects/')} class={styles.backLink}>
+      <span aria-hidden="true">←</span> Back to Projects
+    </a>
+
+    <header class={styles.header}>
+      <h1 class={styles.title}>{data.title}</h1>
+      <div class={styles.metaBar}>
+        <span class={styles.metaItem}>
+          <span class={styles.metaLabel}>Year</span>
+          <span>{data.year}</span>
+        </span>
+        {
+          data.description && (
+            <span class={styles.metaItem}>
+              <span class={styles.metaLabel}>Location / Scope</span>
+              <span>{data.description}</span>
+            </span>
+          )
+        }
+        {
+          cleanTags.length > 0 && (
+            <div class={styles.tagRow}>
+              {cleanTags.map((tag) => (
+                <span class={styles.tag}>{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      coverSrc && (
+        <>
+          <button
+            type="button"
+            class={styles.coverButton}
+            data-lightbox-src={coverSrc}
+            data-lightbox-caption={data.title}
+            aria-label={`View ${data.title} cover image full screen`}
+          >
+            <img
+              src={coverSrc}
+              alt={`${data.title} — cover view`}
+              class={styles.coverImage}
+              width={coverDims?.width}
+              height={coverDims?.height}
+              fetchpriority="high"
+            />
+          </button>
+          <p class={styles.zoomHint}>Click any image to inspect full screen</p>
+        </>
+      )
+    }
+
+    {
+      nonEmptySections.length > 0 && (
+        <div class={styles.sections}>
+          {nonEmptySections.map((section, index) => {
+            const hasImage = Boolean(section.imgSrc);
+            const hasText = Boolean(section.heading?.trim() || section.text?.trim());
+            const layoutClass = getLayoutClass(
+              section.layout || 'full-width',
+              hasImage,
+              hasText,
+            );
+            const caption = section.heading
+              ? `${data.title} — ${section.heading}`
+              : `${data.title} — View ${index + 1}`;
+
+            return (
+              <section class={`${styles.section} ${layoutClass}`}>
+                {hasImage && (
+                  <div class={styles.sectionMedia}>
+                    <button
+                      type="button"
+                      class={styles.sectionImageBtn}
+                      data-lightbox-src={section.imgSrc}
+                      data-lightbox-caption={caption}
+                      aria-label={`Inspect ${caption} full screen`}
+                    >
+                      <img
+                        src={section.imgSrc}
+                        alt={caption}
+                        class={styles.sectionImage}
+                        width={section.dims?.width}
+                        height={section.dims?.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </div>
+                )}
+
+                {hasText && (
+                  <div class={styles.sectionBody}>
+                    {section.heading && (
+                      <h2 class={styles.sectionHeading}>{section.heading}</h2>
+                    )}
+                    {section.text && <p class={styles.sectionText}>{section.text}</p>}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      )
+    }
+
+    <nav class={styles.pager} aria-label="Project navigation">
+      {
+        prevProject ? (
+          <a
+            href={withBase(`/projects/${prevProject.id}/`)}
+            class={styles.pagerLink}
+          >
+            <span class={styles.pagerLabel}>← Previous Project</span>
+            <span class={styles.pagerTitle}>{prevProject.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+      {
+        nextProject && (
+          <a
+            href={withBase(`/projects/${nextProject.id}/`)}
+            class={`${styles.pagerLink} ${styles.pagerNext}`}
+          >
+            <span class={styles.pagerLabel}>Next Project →</span>
+            <span class={styles.pagerTitle}>{nextProject.data.title}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+
+  <Lightbox />
+</Layout>

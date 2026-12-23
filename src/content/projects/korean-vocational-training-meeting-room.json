@@ -1,0 +1,20 @@
+{
+  "order": 3,
+  "featured": false,
+  "title": "Korean Vocational Training Meeting Room",
+  "description": "400 sq. ft. meeting room interior",
+  "year": 2025,
+  "tags": [
+    "Commercial",
+    "Interior"
+  ],
+  "coverImage": "/images/portfolio/projects/korean-vocational-training-meeting-room/cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Meeting Space",
+      "text": "A dedicated space designed as a meeting room within an area of 400 sq. ft., balancing warm wood paneling, display boards, and acoustic comfort.",
+      "image": "/images/portfolio/projects/korean-vocational-training-meeting-room/section-1.jpg",
+      "layout": "text-right"
+    }
+  ]
+}
