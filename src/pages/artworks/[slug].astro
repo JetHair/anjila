@@ -1,8 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Lightbox from '../../components/Lightbox.astro';
-import styles from '../../styles/ArtworkDetail.module.css';
+import { AnimatedArtworkDetail } from '../../components/motion/AnimatedDetail';
 import {
   formatTags,
   getImageDimensions,
@@ -37,75 +36,36 @@ const cleanTags = formatTags(data.tags);
 
 <Layout
   title={data.title}
-  description={data.description || `${data.title} (${data.year}) — Artwork by Anjila Khadka`}
+  description={
+    data.description || `${data.title} (${data.year}) — Artwork by Anjila Khadka`
+  }
   ogImage={imageSrc}
 >
-  <article class={styles.detailContainer}>
-    <a href={withBase('/artworks/')} class={styles.backLink}>
-      <span aria-hidden="true">←</span> Back to Artworks
-    </a>
-
-    <header class={styles.header}>
-      <h1 class={styles.title}>{data.title}</h1>
-      <p class={styles.meta}>
-        {data.year}
-        {cleanTags.length > 0 && ` • ${cleanTags.join(' / ')}`}
-      </p>
-    </header>
-
-    <button
-      type="button"
-      class={styles.imageButton}
-      data-lightbox-src={imageSrc}
-      data-lightbox-caption={`${data.title} (${data.year})`}
-      aria-label={`View ${data.title} full screen`}
-    >
-      <img
-        src={imageSrc}
-        alt={data.title}
-        class={styles.image}
-        width={dims?.width}
-        height={dims?.height}
-        fetchpriority="high"
-      />
-    </button>
-    <p class={styles.zoomHint}>Click artwork to inspect full screen</p>
-
-    {
-      data.description && (
-        <div class={styles.description}>
-          <p>{data.description}</p>
-        </div>
-      )
+  <AnimatedArtworkDetail
+    client:load
+    backHref={withBase('/artworks/')}
+    title={data.title}
+    year={data.year}
+    tags={cleanTags}
+    description={data.description}
+    imageSrc={imageSrc}
+    width={dims?.width}
+    height={dims?.height}
+    prevArtwork={
+      prevArtwork
+        ? {
+            href: withBase(`/artworks/${prevArtwork.id}/`),
+            title: prevArtwork.data.title,
+          }
+        : null
     }
-
-    <nav class={styles.pager} aria-label="Artwork navigation">
-      {
-        prevArtwork ? (
-          <a
-            href={withBase(`/artworks/${prevArtwork.id}/`)}
-            class={styles.pagerLink}
-          >
-            <span class={styles.pagerLabel}>← Previous Artwork</span>
-            <span class={styles.pagerTitle}>{prevArtwork.data.title}</span>
-          </a>
-        ) : (
-          <div />
-        )
-      }
-      {
-        nextArtwork && (
-          <a
-            href={withBase(`/artworks/${nextArtwork.id}/`)}
-            class={`${styles.pagerLink} ${styles.pagerNext}`}
-          >
-            <span class={styles.pagerLabel}>Next Artwork →</span>
-            <span class={styles.pagerTitle}>{nextArtwork.data.title}</span>
-          </a>
-        )
-      }
-    </nav>
-  </article>
-
-  <Lightbox />
+    nextArtwork={
+      nextArtwork
+        ? {
+            href: withBase(`/artworks/${nextArtwork.id}/`),
+            title: nextArtwork.data.title,
+          }
+        : null
+    }
+  />
 </Layout>

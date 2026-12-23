@@ -1,0 +1,285 @@
+.progressTrack {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 49;
+  pointer-events: none;
+  background: transparent;
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, #9b7d5e 100%);
+  transform-origin: 0% 50%;
+}
+
+.backToTop {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.backToTop:hover {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Scroll Indicator on Hero */
+.scrollCue {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.scrollLineWrap {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+
+.scrollLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: #ffffff;
+}
+
+/* Word mask for hero title */
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-right: 0.24em;
+}
+
+.wordWrap:last-child {
+  margin-right: 0;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+/* Architectural hairline divider */
+.hairline {
+  width: 56px;
+  height: 1.5px;
+  background: var(--accent);
+  margin: 0 auto 1.5rem;
+  transform-origin: center;
+}
+
+/* Filter pill shared layout */
+.filterBtnMotion {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.48rem 1.05rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.filterBtnMotion:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filterBtnActive {
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+
+.filterPillBg {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  z-index: -1;
+}
+
+/* Subtle cursor spotlight sheen on cards */
+.cardMotionWrap {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-md);
+}
+
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.cardMotionWrap:hover .cardSpotlight {
+  opacity: 1;
+}
+
+/* Framer Motion Lightbox */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 17, 22, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 4rem 2.5rem;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.lightboxPrev {
+  left: 1.25rem;
+}
+
+.lightboxNext {
+  right: 1.25rem;
+}
+
+.lightboxFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightboxImg {
+  max-width: min(92vw, 1280px);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.lightboxCaptionBar {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.lightboxCounter {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+  .backToTop {
+    right: 1rem;
+    bottom: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightboxOverlay {
+    padding: 4rem 1rem 2rem;
+  }
+
+  .lightboxNav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+  }
+
+  .lightboxPrev {
+    left: 0.5rem;
+  }
+
+  .lightboxNext {
+    right: 0.5rem;
+  }
+}

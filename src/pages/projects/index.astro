@@ -1,22 +1,45 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import AnimatedProjectsGallery from '../../components/motion/AnimatedProjectsGallery';
+import type { ProjectCardItem } from '../../components/motion/AnimatedShowcase';
 import styles from '../../styles/Projects.module.css';
-import { formatTags, withBase } from '../../data/site';
+import {
+  formatTags,
+  getImageDimensions,
+  resolveMedia,
+  withBase,
+} from '../../data/site';
 
-const projects = (await getCollection('projects')).sort((a, b) => {
+const rawProjects = (await getCollection('projects')).sort((a, b) => {
   const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
   const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) return orderA - orderB;
   return b.data.year - a.data.year;
 });
 
-const allTags = Array.from(
-  new Set(projects.flatMap((p) => formatTags(p.data.tags))),
-).sort();
+const projects: ProjectCardItem[] = await Promise.all(
+  rawProjects.map(async (project) => {
+    const dims = await getImageDimensions(project.data.coverImage);
+    return {
+      slug: project.id,
+      href: withBase(`/projects/${project.id}/`),
+      title: project.data.title,
+      description: project.data.description,
+      year: project.data.year,
+      tags: formatTags(project.data.tags),
+      imageSrc: resolveMedia(
+        project.data.coverImage,
+        project.data.coverImageUrl,
+      ),
+      width: dims?.width,
+      height: dims?.height,
+    };
+  }),
+);
 
-const allYears = Array.from(new Set(projects.map((p) => p.data.year))).sort(
+const allTags = Array.from(new Set(projects.flatMap((p) => p.tags))).sort();
+const allYears = Array.from(new Set(projects.map((p) => p.year))).sort(
   (a, b) => b - a,
 );
 ---
@@ -30,145 +53,16 @@ const allYears = Array.from(new Set(projects.map((p) => p.data.year))).sort(
       <p class={styles.eyebrow}>Portfolio Archive</p>
       <h1 class={styles.projectsTitle}>Projects</h1>
       <p class={styles.subtitle}>
-        Selected residential architecture, commercial interiors, heritage conservation,
-        and urban resilience studies across Nepal.
+        Selected residential architecture, commercial interiors, heritage
+        conservation, and urban resilience studies across Nepal.
       </p>
     </header>
 
-    <div class={styles.controls}>
-      <div class={styles.filterGroup} role="group" aria-label="Filter projects by category">
-        <button
-          type="button"
-          class={styles.filterBtn}
-          data-filter-tag="all"
-          aria-pressed="true"
-        >
-          All
-        </button>
-        {
-          allTags.map((tag) => (
-            <button
-              type="button"
-              class={styles.filterBtn}
-              data-filter-tag={tag}
-              aria-pressed="false"
-            >
-              {tag}
-            </button>
-          ))
-        }
-      </div>
-
-      <div class={styles.metaControls}>
-        <label for="project-year-filter" class="sr-only">Filter by year</label>
-        <select id="project-year-filter" class={styles.yearSelect}>
-          <option value="all">All Years</option>
-          {allYears.map((yr) => <option value={String(yr)}>{yr}</option>)}
-        </select>
-        <span id="project-count" class={styles.countLabel} aria-live="polite">
-          {projects.length} projects
-        </span>
-      </div>
-    </div>
-
-    <div class={styles.projectsGrid} id="projects-grid">
-      {
-        projects.map((project, idx) => {
-          const cleanTags = formatTags(project.data.tags);
-          return (
-            <a
-              href={withBase(`/projects/${project.id}/`)}
-              class={styles.cardLink}
-              data-project-card
-              data-tags={cleanTags.join('|')}
-              data-year={String(project.data.year)}
-            >
-              <ProjectCard
-                title={project.data.title}
-                description={project.data.description}
-                year={project.data.year}
-                tags={cleanTags}
-                coverImage={project.data.coverImage}
-                coverImageUrl={project.data.coverImageUrl}
-                priority={idx < 3}
-              />
-            </a>
-          );
-        })
-      }
-    </div>
-
-    <div id="projects-empty" class={styles.emptyState} hidden>
-      No projects match this filter combination. Try selecting a different category or year.
-    </div>
+    <AnimatedProjectsGallery
+      client:load
+      projects={projects}
+      allTags={allTags}
+      allYears={allYears}
+    />
   </div>
 </Layout>
-
-<script>
-  const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-filter-tag]'),
-  );
-  const yearSelect = document.getElementById(
-    'project-year-filter',
-  ) as HTMLSelectElement | null;
-  const cards = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-project-card]'),
-  );
-  const countEl = document.getElementById('project-count');
-  const emptyEl = document.getElementById('projects-empty');
-
-  let activeTag = 'all';
-  let activeYear = 'all';
-
-  const params = new URLSearchParams(window.location.search);
-  const initialTag = params.get('tag');
-  if (initialTag && buttons.some((b) => b.dataset.filterTag === initialTag)) {
-    activeTag = initialTag;
-  }
-
-  function applyFilters() {
-    let visible = 0;
-
-    cards.forEach((card) => {
-      const cardTags = (card.dataset.tags || '').split('|').filter(Boolean);
-      const cardYear = card.dataset.year || '';
-      const matchesTag = activeTag === 'all' || cardTags.includes(activeTag);
-      const matchesYear = activeYear === 'all' || cardYear === activeYear;
-      const show = matchesTag && matchesYear;
-      card.hidden = !show;
-      if (show) visible++;
-    });
-
-    buttons.forEach((btn) => {
-      btn.setAttribute(
-        'aria-pressed',
-        String(btn.dataset.filterTag === activeTag),
-      );
-    });
-
-    if (countEl) {
-      countEl.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visible > 0;
-    }
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTag = btn.dataset.filterTag || 'all';
-      const url = new URL(window.location.href);
-      if (activeTag === 'all') url.searchParams.delete('tag');
-      else url.searchParams.set('tag', activeTag);
-      window.history.replaceState({}, '', url);
-      applyFilters();
-    });
-  });
-
-  yearSelect?.addEventListener('change', () => {
-    activeYear = yearSelect.value || 'all';
-    applyFilters();
-  });
-
-  applyFilters();
-</script>

@@ -1,10 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import ArtworkCard from '../components/ArtworkCard.astro';
-import styles from '../styles/Home.module.css';
-import { getSiteSettings, resolveMedia, withBase } from '../data/site';
+import AnimatedHero from '../components/motion/AnimatedHero';
+import {
+  AnimatedHomeShowcase,
+  type ArtworkCardItem,
+  type ProjectCardItem,
+} from '../components/motion/AnimatedShowcase';
+import {
+  formatTags,
+  getImageDimensions,
+  getSiteSettings,
+  resolveMedia,
+  withBase,
+} from '../data/site';
 
 const settings = await getSiteSettings();
 const { hero, about } = settings;
@@ -17,11 +26,31 @@ const allProjects = (await getCollection('projects')).sort((a, b) => {
   return b.data.year - a.data.year;
 });
 
-const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 4);
-const displayProjects =
-  featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 4);
+const featuredSlice = allProjects.filter((p) => p.data.featured).slice(0, 4);
+const chosenProjects =
+  featuredSlice.length > 0 ? featuredSlice : allProjects.slice(0, 4);
 
-const artworks = (await getCollection('artworks'))
+const featuredProjects: ProjectCardItem[] = await Promise.all(
+  chosenProjects.map(async (project) => {
+    const dims = await getImageDimensions(project.data.coverImage);
+    return {
+      slug: project.id,
+      href: withBase(`/projects/${project.id}/`),
+      title: project.data.title,
+      description: project.data.description,
+      year: project.data.year,
+      tags: formatTags(project.data.tags),
+      imageSrc: resolveMedia(
+        project.data.coverImage,
+        project.data.coverImageUrl,
+      ),
+      width: dims?.width,
+      height: dims?.height,
+    };
+  }),
+);
+
+const rawArtworks = (await getCollection('artworks'))
   .sort((a, b) => {
     const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
     const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
@@ -29,105 +58,46 @@ const artworks = (await getCollection('artworks'))
     return b.data.year - a.data.year;
   })
   .slice(0, 2);
+
+const artworks: ArtworkCardItem[] = await Promise.all(
+  rawArtworks.map(async (artwork) => {
+    const dims = await getImageDimensions(artwork.data.image);
+    return {
+      slug: artwork.id,
+      href: withBase(`/artworks/${artwork.id}/`),
+      title: artwork.data.title,
+      year: artwork.data.year,
+      tags: formatTags(artwork.data.tags),
+      imageSrc: resolveMedia(artwork.data.image, artwork.data.imageUrl),
+      width: dims?.width,
+      height: dims?.height,
+    };
+  }),
+);
 ---
 
 <Layout ogImage={bgUrl}>
-  <section class={styles.hero}>
-    <div
-      class={styles.heroBackground}
-      style={`background-image: url('${bgUrl}');`}
-      aria-hidden="true"
-    >
-    </div>
-    <div class={styles.heroScrim} aria-hidden="true"></div>
+  <AnimatedHero
+    client:load
+    eyebrow={settings.siteSubtitle}
+    title={hero.title}
+    subtitle={hero.subtitle}
+    bgUrl={bgUrl}
+    projectsHref={withBase('/projects/')}
+    aboutHref={withBase('/about/')}
+  />
 
-    <div class={styles.contentWrapper}>
-      <p class={styles.eyebrow}>{settings.siteSubtitle}</p>
-      <h1 class={styles.heroTitle}>{hero.title}</h1>
-      <p class={styles.heroSubtitle}>{hero.subtitle}</p>
-      <div class={styles.ctaGroup}>
-        <a href={withBase('/projects/')} class={styles.ctaPrimary}>
-          Explore Projects <span aria-hidden="true">→</span>
-        </a>
-        <a href={withBase('/about/')} class={styles.ctaSecondary}>
-          About the Practice
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class={styles.section} aria-labelledby="selected-works-heading">
-    <div class={styles.sectionHeader}>
-      <div>
-        <p class={styles.sectionEyebrow}>Selected Works</p>
-        <h2 id="selected-works-heading" class={styles.sectionHeading}>
-          Featured Projects
-        </h2>
-      </div>
-      <a href={withBase('/projects/')} class={styles.viewAllLink}>
-        View all {allProjects.length} projects <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <div class={styles.featuredGrid}>
-      {
-        displayProjects.map((project, idx) => (
-          <a href={withBase(`/projects/${project.id}/`)} class={styles.cardLink}>
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              year={project.data.year}
-              tags={project.data.tags}
-              coverImage={project.data.coverImage}
-              coverImageUrl={project.data.coverImageUrl}
-              priority={idx < 2}
-            />
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  {
-    artworks.length > 0 && (
-      <section class={styles.artworksBand} aria-labelledby="artworks-preview-heading">
-        <div class={styles.artworksInner}>
-          <div class={styles.sectionHeader}>
-            <div>
-              <p class={styles.sectionEyebrow}>Studio Studies</p>
-              <h2 id="artworks-preview-heading" class={styles.sectionHeading}>
-                Artworks
-              </h2>
-            </div>
-            <a href={withBase('/artworks/')} class={styles.viewAllLink}>
-              Explore Artworks <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div class={styles.artworksGrid}>
-            {artworks.map((artwork) => (
-              <ArtworkCard
-                slug={artwork.id}
-                title={artwork.data.title}
-                year={artwork.data.year}
-                tags={artwork.data.tags}
-                image={artwork.data.image}
-                imageUrl={artwork.data.imageUrl}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section class={styles.statementSection}>
-    <p class={styles.sectionEyebrow}>Philosophy</p>
-    <p class={styles.statementText}>
-      {about.tagline || 'Designing calm, context-sensitive architecture and interiors across Nepal.'}
-    </p>
-    <a href={withBase('/about/')} class={styles.statementCta}>
-      About & Contact <span aria-hidden="true">→</span>
-    </a>
-  </section>
+  <AnimatedHomeShowcase
+    client:visible
+    featuredProjects={featuredProjects}
+    totalProjectCount={allProjects.length}
+    projectsHref={withBase('/projects/')}
+    artworks={artworks}
+    artworksHref={withBase('/artworks/')}
+    statement={
+      about.tagline ||
+      'Designing calm, context-sensitive architecture and interiors across Nepal.'
+    }
+    aboutHref={withBase('/about/')}
+  />
 </Layout>
