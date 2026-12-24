@@ -35,7 +35,7 @@ collections:
     icon: "architecture"
     description: "Add, edit, or reorder your architecture and interior design projects. After clicking Save, your live site updates automatically in 1–2 minutes."
     folder: "src/content/projects"
-    media_folder: "public/images/portfolio/projects"
+    media_folder: "/public/images/portfolio/projects"
     public_folder: "/images/portfolio/projects"
     create: true
     slug: "{{slug}}"
@@ -144,7 +144,7 @@ collections:
     icon: "palette"
     description: "Add or edit your paintings and illustrations. Drag & drop your artwork photo, add a title, and click Save."
     folder: "src/content/artworks"
-    media_folder: "public/images/portfolio/artworks"
+    media_folder: "/public/images/portfolio/artworks"
     public_folder: "/images/portfolio/artworks"
     create: true
     slug: "{{slug}}"
@@ -203,7 +203,7 @@ singletons:
     label: "Homepage"
     icon: "home"
     file: "src/content/settings/homepage.json"
-    media_folder: "public/images/portfolio/hero"
+    media_folder: "/public/images/portfolio/hero"
     public_folder: "/images/portfolio/hero"
     format: "json"
     fields:
@@ -228,7 +228,7 @@ singletons:
     label: "About & Contact"
     icon: "person"
     file: "src/content/settings/about.json"
-    media_folder: "public/images/portfolio/about"
+    media_folder: "/public/images/portfolio/about"
     public_folder: "/images/portfolio/about"
     format: "json"
     fields:
