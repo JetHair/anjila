@@ -3,113 +3,327 @@ backend:
   repo: JetHair/anjila
   branch: main
 
+site_url: "https://jethair.github.io/anjila/"
+display_url: "jethair.github.io/anjila"
+
+logo:
+  src: "/anjila/image.png"
+  show_in_header: true
+
 media_folder: "public/images/portfolio"
 public_folder: "/images/portfolio"
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15728640
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+editor:
+  preview: false
 
 collections:
   - name: "projects"
     label: "Projects"
+    label_singular: "Project"
+    icon: "architecture"
+    description: "Add, edit, or reorder your architecture and interior design projects. After clicking Save, your live site updates automatically in 1–2 minutes."
     folder: "src/content/projects"
+    media_folder: "public/images/portfolio/projects"
+    public_folder: "/images/portfolio/projects"
     create: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
+    thumbnail: "coverImage"
+    summary: "{{title}} ({{year}})"
+    preview_path: "projects/{{slug}}/"
+    sortable_fields:
+      fields: ["order", "year", "title"]
+      default:
+        field: "order"
+        direction: "ascending"
+    view_filters:
+      - label: "Featured on Homepage"
+        field: "featured"
+        pattern: true
     fields:
-      - { label: "Project Title", name: "title", widget: "string" }
-      - { label: "Location / Short Summary", name: "description", widget: "text", required: false, default: "" }
-      - { label: "Year", name: "year", widget: "number", value_type: "int", min: 1990, max: 2100 }
-      - { label: "Featured on Homepage", name: "featured", widget: "boolean", required: false, default: false }
-      - { label: "Display Order (Lower shows first)", name: "order", widget: "number", value_type: "int", required: false }
-      - { label: "Tags", name: "tags", widget: "list", required: false, field: { label: "Tag", name: "tag", widget: "string" } }
-      - { label: "Cover Image (Drag & Drop Upload)", name: "coverImage", widget: "image", required: false }
-      - { label: "Or External Cover Image URL (Optional)", name: "coverImageUrl", widget: "string", required: false }
-      - label: "Content Sections"
+      - label: "Project Name"
+        name: "title"
+        widget: "string"
+        hint: "e.g. Bebo Interior, Imadol Residence"
+
+      - label: "Cover Photo"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Main photo shown on the Projects page and top of this project. Drag & drop an image — large photos are resized automatically."
+
+      - label: "Location or Short Note"
+        name: "description"
+        widget: "string"
+        required: false
+        default: ""
+        hint: "Shown under the title, e.g. Bungamati, Nepal"
+
+      - label: "Year"
+        name: "year"
+        widget: "number"
+        value_type: "int"
+        default: 2026
+        min: 1990
+        max: 2100
+
+      - label: "Categories"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "One category per line — e.g. Residential, Interior, Commercial, Architecture, Conservation, Urban Planning."
+
+      - label: "Show on Homepage"
+        name: "featured"
+        widget: "boolean"
+        required: false
+        default: false
+        hint: "Turn on to highlight this project on the homepage (up to 4 featured projects are shown)."
+
+      - label: "Project Gallery & Story"
+        label_singular: "Section"
         name: "contentSections"
         widget: "list"
         required: false
+        collapsed: true
+        summary: "{{fields.heading}}"
+        thumbnail: "image"
+        hint: "Add photos and descriptions for the project page. Drag items up or down to reorder them."
         fields:
-          - { label: "Section Heading", name: "heading", widget: "string", required: false }
-          - { label: "Description Text", name: "text", widget: "text", required: false }
-          - { label: "Section Image (Drag & Drop Upload)", name: "image", widget: "image", required: false }
-          - { label: "Or External Section Image URL (Optional)", name: "imageUrl", widget: "string", required: false }
-          - label: "Section Layout"
+          - label: "Photo"
+            name: "image"
+            widget: "image"
+            required: false
+            choose_url: true
+            hint: "Drag & drop a photo for this section (optional for text-only sections)."
+
+          - label: "Section Title"
+            name: "heading"
+            widget: "string"
+            required: false
+            hint: "Optional heading, e.g. Living Room, Plan, Overview"
+
+          - label: "Description"
+            name: "text"
+            widget: "text"
+            required: false
+
+          - label: "Photo & Text Layout"
             name: "layout"
             widget: "select"
             default: "full-width"
             options:
-              - { label: "Full Width", value: "full-width" }
-              - { label: "Text Left / Image Right", value: "text-left" }
-              - { label: "Text Right / Image Left", value: "text-right" }
+              - { label: "Large Photo (Full Width)", value: "full-width" }
+              - { label: "Text on Left, Photo on Right", value: "text-left" }
+              - { label: "Photo on Left, Text on Right", value: "text-right" }
+
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        required: false
+        hint: "Optional. Smaller numbers appear first (1, 2, 3…). Leave blank to sort newest first."
 
   - name: "artworks"
     label: "Artworks"
+    label_singular: "Artwork"
+    icon: "palette"
+    description: "Add or edit your paintings and illustrations. Drag & drop your artwork photo, add a title, and click Save."
     folder: "src/content/artworks"
+    media_folder: "public/images/portfolio/artworks"
+    public_folder: "/images/portfolio/artworks"
     create: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
+    thumbnail: "image"
+    summary: "{{title}} ({{year}})"
+    preview_path: "artworks/{{slug}}/"
+    sortable_fields:
+      fields: ["order", "year", "title"]
+      default:
+        field: "order"
+        direction: "ascending"
     fields:
-      - { label: "Artwork Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text", required: false, default: "" }
-      - { label: "Year", name: "year", widget: "number", value_type: "int", min: 1990, max: 2100 }
-      - { label: "Display Order (Lower shows first)", name: "order", widget: "number", value_type: "int", required: false }
-      - { label: "Tags", name: "tags", widget: "list", required: false, field: { label: "Tag", name: "tag", widget: "string" } }
-      - { label: "Artwork Image (Drag & Drop Upload)", name: "image", widget: "image", required: false }
-      - { label: "Or External Artwork Image URL (Optional)", name: "imageUrl", widget: "string", required: false }
+      - label: "Artwork Title"
+        name: "title"
+        widget: "string"
 
-  - name: "settings"
-    label: "About, Links & Site Settings"
-    files:
-      - name: "site"
-        label: "About Section, Links & Homepage Hero"
-        file: "src/content/settings/site.json"
-        extension: "json"
-        format: "json"
+      - label: "Artwork Photo"
+        name: "image"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Drag & drop your artwork image here. Large photos are optimized automatically."
+
+      - label: "Year"
+        name: "year"
+        widget: "number"
+        value_type: "int"
+        default: 2026
+        min: 1990
+        max: 2100
+
+      - label: "Medium or Story"
+        name: "description"
+        widget: "text"
+        required: false
+        default: ""
+        hint: "e.g. 'Oil on canvas' or a short note about the piece."
+
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "One tag per line, e.g. Oil Painting, Illustration."
+
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        required: false
+        hint: "Optional. Smaller numbers appear first (1, 2, 3…). Leave blank to sort newest first."
+
+singletons:
+  - name: "homepage"
+    label: "Homepage"
+    icon: "home"
+    file: "src/content/settings/homepage.json"
+    media_folder: "public/images/portfolio/hero"
+    public_folder: "/images/portfolio/hero"
+    format: "json"
+    fields:
+      - label: "Main Headline"
+        name: "title"
+        widget: "string"
+        hint: "Large headline shown across the top of the homepage."
+
+      - label: "Subtitle"
+        name: "subtitle"
+        widget: "text"
+        hint: "Short sentence directly below the headline."
+
+      - label: "Banner Photo"
+        name: "backgroundImage"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Wide horizontal photo displayed behind the homepage headline."
+
+  - name: "about"
+    label: "About & Contact"
+    icon: "person"
+    file: "src/content/settings/about.json"
+    media_folder: "public/images/portfolio/about"
+    public_folder: "/images/portfolio/about"
+    format: "json"
+    fields:
+      - label: "Page Heading"
+        name: "heading"
+        widget: "string"
+        default: "About Anjila Khadka"
+
+      - label: "Short Intro"
+        name: "tagline"
+        widget: "text"
+        required: false
+        hint: "A 1–2 sentence introduction. Also displayed as the statement on the homepage."
+
+      - label: "Portrait Photo"
+        name: "portraitImage"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Optional portrait photo shown on the About page."
+
+      - label: "Bio"
+        name: "bio"
+        widget: "text"
+        required: false
+        hint: "Write naturally — leave a blank line between paragraphs."
+
+      - label: "Location"
+        name: "location"
+        widget: "string"
+        required: false
+        hint: "Shown on the About page and website footer, e.g. Kathmandu Valley, Nepal"
+
+      - label: "Contact Email"
+        name: "email"
+        widget: "string"
+        required: false
+        hint: "Visitors can click this address to email you."
+
+      - label: "Social & Website Links"
+        label_singular: "Link"
+        name: "links"
+        widget: "list"
+        required: false
+        collapsed: true
+        summary: "{{fields.label}} — {{fields.handle}}"
+        hint: "Shown on the About page and website footer."
         fields:
-          - { label: "Site Title", name: "siteTitle", widget: "string", default: "Anjila Khadka" }
-          - { label: "Site Subtitle", name: "siteSubtitle", widget: "string", default: "Architecture & Interior Design" }
-          - { label: "SEO Meta Description", name: "siteDescription", widget: "text" }
+          - label: "Platform or Name"
+            name: "label"
+            widget: "string"
+            hint: "e.g. Instagram, LinkedIn, Behance, Website"
 
-          - label: "Homepage Hero"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Hero Title", name: "title", widget: "string" }
-              - { label: "Hero Subtitle", name: "subtitle", widget: "text" }
-              - { label: "Hero Background Image (Drag & Drop Upload)", name: "backgroundImage", widget: "image", required: false }
-              - { label: "Or External Hero Image URL (Optional)", name: "backgroundImageUrl", widget: "string", required: false }
+          - label: "Web Address (URL)"
+            name: "url"
+            widget: "string"
+            hint: "e.g. https://instagram.com/anjilakhadka"
 
-          - label: "About Section"
-            name: "about"
-            widget: "object"
-            fields:
-              - { label: "About Heading", name: "heading", widget: "string", default: "About Anjila Khadka" }
-              - { label: "Short Tagline", name: "tagline", widget: "text", required: false }
-              - { label: "Portrait Image (Drag & Drop Upload)", name: "portraitImage", widget: "image", required: false }
-              - { label: "Or External Portrait URL (Optional)", name: "portraitImageUrl", widget: "string", required: false }
-              - label: "Bio Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                required: false
-                field: { label: "Paragraph", name: "paragraph", widget: "text" }
-              - label: "Focus & Disciplines"
-                name: "disciplines"
-                widget: "list"
-                required: false
-                field: { label: "Discipline", name: "discipline", widget: "string" }
-              - label: "Design Tools"
-                name: "tools"
-                widget: "list"
-                required: false
-                field: { label: "Tool", name: "tool", widget: "string" }
-              - { label: "Location", name: "location", widget: "string", required: false }
-              - { label: "Contact Email", name: "email", widget: "string", required: false }
-
-          - label: "Social & External Links"
-            name: "links"
-            widget: "list"
+          - label: "Display Handle (Optional)"
+            name: "handle"
+            widget: "string"
             required: false
-            fields:
-              - { label: "Link Label (e.g. Instagram, LinkedIn, Behance)", name: "label", widget: "string" }
-              - { label: "URL (https://...)", name: "url", widget: "string" }
-              - { label: "Display Handle / Subtitle (Optional)", name: "handle", widget: "string", required: false }
+            hint: "Short text shown next to the link, e.g. @anjilakhadka"
+
+      - label: "Focus & Disciplines"
+        name: "disciplines"
+        widget: "list"
+        required: false
+        hint: "One specialty per line, e.g. Residential Architecture"
+
+      - label: "Design Tools"
+        name: "tools"
+        widget: "list"
+        required: false
+        hint: "One tool per line, e.g. AutoCAD, SketchUp, Revit"
+
+  - name: "site"
+    label: "Site Info"
+    icon: "tune"
+    file: "src/content/settings/site.json"
+    format: "json"
+    fields:
+      - label: "Portfolio Name"
+        name: "siteTitle"
+        widget: "string"
+        default: "Anjila Khadka"
+        hint: "Shown in the top navigation bar, footer, and browser tab."
+
+      - label: "Profession / Subtitle"
+        name: "siteSubtitle"
+        widget: "string"
+        default: "Architecture & Interior Design"
+        hint: "Shown under your name in the header and homepage."
+
+      - label: "Google Search Description"
+        name: "siteDescription"
+        widget: "text"
+        hint: "Short summary shown in Google search results and when sharing your website link."

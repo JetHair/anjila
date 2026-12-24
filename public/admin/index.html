@@ -4,9 +4,244 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Portfolio CMS — Anjila Khadka</title>
+    <title>Edit Portfolio — Anjila Khadka</title>
+    <link rel="icon" href="/anjila/image.png" />
+    <style>
+      #cms-help-trigger {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9990;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border: 1px solid rgba(28, 25, 23, 0.16);
+        border-radius: 999px;
+        background: #faf9f6;
+        color: #1c1917;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+
+      #cms-help-trigger:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      }
+
+      #cms-help-dialog {
+        width: min(520px, calc(100vw - 32px));
+        padding: 0;
+        border: 1px solid rgba(28, 25, 23, 0.12);
+        border-radius: 16px;
+        background: #faf9f6;
+        color: #1c1917;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      }
+
+      #cms-help-dialog::backdrop {
+        background: rgba(15, 14, 13, 0.52);
+        backdrop-filter: blur(3px);
+      }
+
+      .cms-help-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px 14px;
+        border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+      }
+
+      .cms-help-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .cms-help-close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #57534e;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .cms-help-close:hover {
+        background: rgba(28, 25, 23, 0.08);
+        color: #1c1917;
+      }
+
+      .cms-help-body {
+        padding: 18px 22px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .cms-help-card {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid rgba(28, 25, 23, 0.08);
+      }
+
+      .cms-help-card h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1c1917;
+      }
+
+      .cms-help-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #44403c;
+      }
+
+      .cms-help-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 22px 18px;
+        border-top: 1px solid rgba(28, 25, 23, 0.1);
+      }
+
+      .cms-help-link {
+        color: #1c1917;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .cms-help-link:hover {
+        text-decoration: underline;
+      }
+
+      .cms-help-done {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #1c1917;
+        color: #faf9f6;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .cms-help-done:hover {
+        background: #292524;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+
+    <button
+      id="cms-help-trigger"
+      type="button"
+      aria-label="Open Portfolio Editor Quick Guide"
+    >
+      <span aria-hidden="true">?</span>
+      <span>Quick Guide</span>
+    </button>
+
+    <dialog id="cms-help-dialog" aria-labelledby="cms-help-heading">
+      <div class="cms-help-head">
+        <h2 id="cms-help-heading" class="cms-help-title">
+          How to Edit Your Portfolio
+        </h2>
+        <button
+          id="cms-help-close"
+          class="cms-help-close"
+          type="button"
+          aria-label="Close guide"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="cms-help-body">
+        <div class="cms-help-card">
+          <h3>1. Signing In</h3>
+          <p>
+            Click <strong>Sign In Using Access Token</strong> and paste your
+            token. Your browser remembers it, so you usually only need to do
+            this once.
+          </p>
+        </div>
+
+        <div class="cms-help-card">
+          <h3>2. Adding a Project or Artwork</h3>
+          <p>
+            Select <strong>Projects</strong> or <strong>Artworks</strong> in the
+            left menu, click <strong>Create</strong>, drag &amp; drop your
+            photos, fill in the title and year, and click <strong>Save</strong>.
+            Large photos are resized and optimized automatically.
+          </p>
+        </div>
+
+        <div class="cms-help-card">
+          <h3>3. Editing Homepage, About &amp; Links</h3>
+          <p>
+            Click <strong>Homepage</strong>, <strong>About &amp; Contact</strong>,
+            or <strong>Site Info</strong> directly in the left menu to update
+            your banner, bio, contact email, or social links.
+          </p>
+        </div>
+
+        <div class="cms-help-card">
+          <h3>4. When Do Changes Go Live?</h3>
+          <p>
+            Every time you click <strong>Save</strong>, your website rebuilds
+            automatically and shows your updates within
+            <strong>1–2 minutes</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="cms-help-foot">
+        <a
+          class="cms-help-link"
+          href="/anjila/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Live Website &#8599;
+        </a>
+        <button id="cms-help-done" class="cms-help-done" type="button">
+          Got it
+        </button>
+      </div>
+    </dialog>
+
+    <script>
+      (function () {
+        const trigger = document.getElementById('cms-help-trigger');
+        const dialog = document.getElementById('cms-help-dialog');
+        const closeBtn = document.getElementById('cms-help-close');
+        const doneBtn = document.getElementById('cms-help-done');
+
+        if (!trigger || !dialog) return;
+
+        trigger.addEventListener('click', () => dialog.showModal());
+        closeBtn?.addEventListener('click', () => dialog.close());
+        doneBtn?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
   </body>
 </html>

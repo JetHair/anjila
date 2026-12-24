@@ -1,77 +1,135 @@
-import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+const safeString = (fallback = "") =>
+  z
+    .string()
+    .nullable()
+    .optional()
+    .transform((v) => v ?? fallback);
+
+const safeOptionalInt = z.preprocess((val) => {
+  if (val === "" || val === null || val === undefined) return undefined;
+  const num = typeof val === "number" ? val : Number(val);
+  return Number.isFinite(num) ? Math.trunc(num) : undefined;
+}, z.number().int().optional());
+
+const safeYear = z.preprocess((val) => {
+  if (val === "" || val === null || val === undefined) {
+    return new Date().getFullYear();
+  }
+  const num = typeof val === "number" ? val : Number(val);
+  return Number.isFinite(num) ? Math.trunc(num) : new Date().getFullYear();
+}, z.number().int());
+
+const safeStringArray = z
+  .array(z.string().nullable().optional())
+  .nullable()
+  .optional()
+  .transform((arr) =>
+    (arr ?? []).map((item) => (item ?? "").trim()).filter(Boolean),
+  );
 
 const sectionSchema = z.object({
-  heading: z.string().optional().default(''),
-  text: z.string().optional().default(''),
+  heading: safeString(""),
+  text: safeString(""),
   image: z.string().nullable().optional(),
   imageUrl: z.string().nullable().optional(),
-  layout: z.enum(['full-width', 'text-left', 'text-right']).default('full-width'),
+  layout: z
+    .enum(["full-width", "text-left", "text-right"])
+    .nullable()
+    .optional()
+    .transform((v) => v ?? "full-width"),
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
+  loader: glob({ pattern: "**/*.json", base: "./src/content/projects" }),
   schema: z.object({
-    order: z.number().int().optional(),
-    featured: z.boolean().optional().default(false),
+    order: safeOptionalInt,
+    featured: z
+      .boolean()
+      .nullable()
+      .optional()
+      .transform((v) => Boolean(v)),
     title: z.string(),
-    description: z.string().default(''),
-    year: z.number().int(),
-    tags: z.array(z.string()).default([]),
+    description: safeString(""),
+    year: safeYear,
+    tags: safeStringArray,
     coverImage: z.string().nullable().optional(),
     coverImageUrl: z.string().nullable().optional(),
-    contentSections: z.array(sectionSchema).default([]),
+    contentSections: z
+      .array(sectionSchema)
+      .nullable()
+      .optional()
+      .transform((v) => v ?? []),
   }),
 });
 
 const artworks = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/artworks' }),
+  loader: glob({ pattern: "**/*.json", base: "./src/content/artworks" }),
   schema: z.object({
-    order: z.number().int().optional(),
+    order: safeOptionalInt,
     title: z.string(),
-    description: z.string().default(''),
-    year: z.number().int(),
-    tags: z.array(z.string()).default([]),
+    description: safeString(""),
+    year: safeYear,
+    tags: safeStringArray,
     image: z.string().nullable().optional(),
     imageUrl: z.string().nullable().optional(),
   }),
 });
 
 const linkItemSchema = z.object({
-  label: z.string(),
-  url: z.string(),
-  handle: z.string().optional().default(''),
+  label: safeString(""),
+  url: safeString(""),
+  handle: safeString(""),
 });
 
-const settings = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/settings' }),
+const siteSettings = defineCollection({
+  loader: glob({ pattern: "site.json", base: "./src/content/settings" }),
   schema: z.object({
-    siteTitle: z.string().default('Anjila Khadka'),
-    siteSubtitle: z.string().default('Architecture & Interior Design'),
-    siteDescription: z
-      .string()
-      .default(
-        'Architectural and interior design portfolio of Anjila Khadka — residential architecture, commercial interiors, heritage conservation, and artwork in Nepal.',
-      ),
-    hero: z.object({
-      title: z.string(),
-      subtitle: z.string(),
-      backgroundImage: z.string().nullable().optional(),
-      backgroundImageUrl: z.string().nullable().optional(),
-    }),
-    about: z.object({
-      heading: z.string().default('About Anjila Khadka'),
-      tagline: z.string().default(''),
-      portraitImage: z.string().nullable().optional(),
-      portraitImageUrl: z.string().nullable().optional(),
-      paragraphs: z.array(z.string()).default([]),
-      disciplines: z.array(z.string()).default([]),
-      tools: z.array(z.string()).default([]),
-      location: z.string().default('Kathmandu, Nepal'),
-      email: z.string().optional().default(''),
-    }),
-    links: z.array(linkItemSchema).default([]),
+    siteTitle: safeString("Anjila Khadka"),
+    siteSubtitle: safeString("Architecture & Interior Design"),
+    siteDescription: safeString(
+      "Architectural and interior design portfolio of Anjila Khadka — residential architecture, commercial interiors, heritage conservation, and artwork in Nepal.",
+    ),
   }),
 });
 
-export const collections = { projects, artworks, settings };
+const homepageSettings = defineCollection({
+  loader: glob({ pattern: "homepage.json", base: "./src/content/settings" }),
+  schema: z.object({
+    title: safeString("Architecture — Space"),
+    subtitle: safeString("Architecture for shaping a space to reflect."),
+    backgroundImage: z.string().nullable().optional(),
+    backgroundImageUrl: z.string().nullable().optional(),
+  }),
+});
+
+const aboutSettings = defineCollection({
+  loader: glob({ pattern: "about.json", base: "./src/content/settings" }),
+  schema: z.object({
+    heading: safeString("About Anjila Khadka"),
+    tagline: safeString(""),
+    portraitImage: z.string().nullable().optional(),
+    portraitImageUrl: z.string().nullable().optional(),
+    bio: safeString(""),
+    paragraphs: safeStringArray,
+    disciplines: safeStringArray,
+    tools: safeStringArray,
+    location: safeString("Kathmandu, Nepal"),
+    email: safeString(""),
+    links: z
+      .array(linkItemSchema)
+      .nullable()
+      .optional()
+      .transform((v) => v ?? []),
+  }),
+});
+
+export const collections = {
+  projects,
+  artworks,
+  siteSettings,
+  homepageSettings,
+  aboutSettings,
+};
