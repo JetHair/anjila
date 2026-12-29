@@ -313,9 +313,20 @@
           /^(AI|Default Model for (Images|SEO)|AI Service API Keys|Your Own Models|Stock Photo Service API Keys)$/i;
         const DIALOG_AI_CONTROL_TEXT =
           /^(AI|Generate .+ with AI|Generate All with AI)$/i;
+        const DISABLED_SIGN_IN_TEXT = /^Sign\s+In\s+with\s+GitHub$/i;
 
         const hideAiAndStockUi = (root) => {
-          // 1. Hide any "Generate with AI" button identified by Sveltia's sparkle icon
+          // 1. Hide broken Netlify-default "Sign In with GitHub" OAuth button
+          //    (GitHub Pages uses Personal Access Token sign-in instead)
+          root.querySelectorAll?.('button').forEach((btn) => {
+            if (btn.id?.startsWith('cms-help-')) return;
+            const text = (btn.textContent || '').trim();
+            if (DISABLED_SIGN_IN_TEXT.test(text)) {
+              btn.setAttribute('data-inloop-hidden', 'true');
+            }
+          });
+
+          // 2. Hide any "Generate with AI" button identified by Sveltia's sparkle icon
           root
             .querySelectorAll?.('button .sui.icon.material-symbols-outlined')
             .forEach((iconEl) => {
