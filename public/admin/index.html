@@ -11,6 +11,10 @@
         object-fit: contain !important;
       }
 
+      [data-inloop-hidden="true"] {
+        display: none !important;
+      }
+
       #cms-help-trigger {
         position: fixed;
         right: 18px;
@@ -299,9 +303,47 @@
             });
         };
 
+        const AI_OR_STOCK_TEXT =
+          /\b(AI|OpenAI|Anthropic|Google\s+Gemini|Gemini\s+API|Pexels|Pixabay)\b/;
+        const AI_ICON_NAMES = new Set([
+          'auto_awesome',
+          'smart_toy',
+          'psychology',
+          'wand_stars',
+        ]);
+
+        const hideAiAndStockUi = (root) => {
+          const controls = root.querySelectorAll?.(
+            'button, [role="menuitem"], [role="tab"], [role="option"]',
+          );
+          controls?.forEach((el) => {
+            if (el.id?.startsWith('cms-help-')) return;
+            const label = [
+              el.getAttribute('aria-label') || '',
+              el.getAttribute('title') || '',
+              el.textContent || '',
+            ].join(' ');
+            const hasAiIcon = Array.from(
+              el.querySelectorAll('.icon, [class*="icon"], .material-symbols-outlined'),
+            ).some((ic) => AI_ICON_NAMES.has((ic.textContent || '').trim()));
+
+            if (hasAiIcon || AI_OR_STOCK_TEXT.test(label)) {
+              el.setAttribute('data-inloop-hidden', 'true');
+            }
+          });
+
+          root.querySelectorAll?.('section, fieldset').forEach((sec) => {
+            const heading = sec.querySelector(':scope > h2, :scope > h3, :scope > h4, :scope > header, :scope > legend');
+            if (heading && AI_OR_STOCK_TEXT.test(heading.textContent || '')) {
+              sec.setAttribute('data-inloop-hidden', 'true');
+            }
+          });
+        };
+
         const syncAll = () => {
           syncLogos();
           replaceBrandText(document.body);
+          hideAiAndStockUi(document.body);
         };
 
         const observer = new MutationObserver(() => syncAll());
