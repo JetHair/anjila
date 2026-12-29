@@ -1,8 +1,8 @@
 ---
-title: "Designing with Daylight and Courtyards in the Kathmandu Valley"
-publishedAt: "2026-12-20"
-excerpt: "How traditional courtyard proportions, filtered light, and passive ventilation continue to inform contemporary residential design across Nepal."
-coverImage: "/anjila/images/portfolio/projects/house-and-its-courtyard/cover.jpg"
+title: Designing with Daylight and Courtyards in the Kathmandu Valley
+publishedAt: 2026-12-20
+excerpt: How traditional courtyard proportions, filtered light, and passive ventilation continue to inform contemporary residential design across Nepal.
+coverImage: /anjila/images/portfolio/projects/house-and-its-courtyard/cover.jpg
 tags:
   - Architecture
   - Heritage
@@ -25,6 +25,10 @@ Instead of relying solely on perimeter windows that face adjacent walls, carving
 
 > Good daylight is rarely about maximum brightness; it is about balance, shadow, and the gentle passage of time across a wall.
 
+<figure><img src="/anjila/images/portfolio/blog/650b57a722cc2d14394b2ef5_0_homepage_1.1.svg" alt="alt text" title="title"><figcaption>caption</figcaption></figure>
+
 ## Material Honesty
+
+this is an example
 
 Pairing exposed brick, warm timber, and lime-toned plaster allows daylight to soften naturally rather than bounce harshly. Over the years, these materials weather gracefully alongside the people who inhabit them — turning a building into a lived-in home rather than a static object.
