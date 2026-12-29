@@ -313,15 +313,19 @@
           /^(AI|Default Model for (Images|SEO)|AI Service API Keys|Your Own Models|Stock Photo Service API Keys)$/i;
         const DIALOG_AI_CONTROL_TEXT =
           /^(AI|Generate .+ with AI|Generate All with AI)$/i;
-        const DISABLED_SIGN_IN_TEXT = /^Sign\s+In\s+with\s+GitHub$/i;
+        const DISABLED_SIGN_IN_TEXT = /\bSign\s+In\s+with\s+GitHub\b/i;
 
         const hideAiAndStockUi = (root) => {
           // 1. Hide broken Netlify-default "Sign In with GitHub" OAuth button
           //    (GitHub Pages uses Personal Access Token sign-in instead)
-          root.querySelectorAll?.('button').forEach((btn) => {
+          root.querySelectorAll?.('button, a, [role="button"]').forEach((btn) => {
             if (btn.id?.startsWith('cms-help-')) return;
             const text = (btn.textContent || '').trim();
-            if (DISABLED_SIGN_IN_TEXT.test(text)) {
+            const ariaLabel = (btn.getAttribute('aria-label') || '').trim();
+            if (
+              DISABLED_SIGN_IN_TEXT.test(text) ||
+              DISABLED_SIGN_IN_TEXT.test(ariaLabel)
+            ) {
               btn.setAttribute('data-inloop-hidden', 'true');
             }
           });
