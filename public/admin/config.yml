@@ -2,6 +2,8 @@ backend:
   name: github
   repo: JetHair/anjila
   branch: main
+  auth_methods:
+    - token
 
 site_url: "https://jethair.github.io/anjila/"
 display_url: "https://jethair.github.io/anjila/"
