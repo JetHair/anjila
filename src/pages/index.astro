@@ -54,14 +54,20 @@ const featuredProjects: ProjectCardItem[] = await Promise.all(
   }),
 );
 
-const rawArtworks = (await getCollection('artworks'))
-  .sort((a, b) => {
-    const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
-    const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
-    if (orderA !== orderB) return orderA - orderB;
-    return b.data.date.getTime() - a.data.date.getTime();
-  })
+const allArtworks = (await getCollection('artworks')).sort((a, b) => {
+  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+  if (orderA !== orderB) return orderA - orderB;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+
+const featuredArtworkSlice = allArtworks
+  .filter((a) => a.data.featured)
   .slice(0, 2);
+const rawArtworks =
+  featuredArtworkSlice.length > 0
+    ? featuredArtworkSlice
+    : allArtworks.slice(0, 2);
 
 const artworks: ArtworkCardItem[] = await Promise.all(
   rawArtworks.map(async (artwork) => {

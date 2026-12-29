@@ -99,6 +99,7 @@ const artworks = defineCollection({
   schema: z
     .object({
       order: safeOptionalInt,
+      featured: safeBoolean,
       title: z.string(),
       description: safeString(""),
       date: safeOptionalDate,

@@ -48,6 +48,7 @@ collections:
     media_folder: "/public/images/portfolio/projects"
     public_folder: "/anjila/images/portfolio/projects"
     create: true
+    reorder: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
@@ -93,16 +94,25 @@ collections:
 
       - label: "Categories"
         name: "tags"
-        widget: "list"
+        widget: "select"
+        multiple: true
         required: false
-        hint: "One category per line — e.g. Residential, Interior, Commercial, Architecture, Conservation, Urban Planning."
+        options:
+          - "Residential"
+          - "Interior"
+          - "Commercial"
+          - "Architecture"
+          - "Conservation"
+          - "Urban Planning"
+          - "Academic"
+        hint: "Choose one or more categories for filtering on the Projects page."
 
       - label: "Show on Homepage"
         name: "featured"
         widget: "boolean"
         required: false
         default: false
-        hint: "Turn on to highlight this project on the homepage (up to 4 featured projects are shown)."
+        hint: "Turn on to highlight this project on the homepage. Up to 4 featured projects are shown (in your display order)."
 
       - label: "Project Gallery & Story"
         label_singular: "Section"
@@ -110,7 +120,7 @@ collections:
         widget: "list"
         required: false
         collapsed: true
-        summary: "{{fields.heading}}"
+        summary: "{{fields.heading | default('Untitled section')}}"
         thumbnail: "image"
         hint: "Add photos and descriptions for the project page. Drag items up or down to reorder them."
         fields:
@@ -141,22 +151,16 @@ collections:
               - { label: "Text on Left, Photo on Right", value: "text-left" }
               - { label: "Photo on Left, Text on Right", value: "text-right" }
 
-      - label: "Display Order"
-        name: "order"
-        widget: "number"
-        value_type: "int"
-        required: false
-        hint: "Optional. Smaller numbers appear first (1, 2, 3…). Leave blank to sort newest first."
-
   - name: "artworks"
     label: "Artworks"
     label_singular: "Artwork"
     icon: "palette"
-    description: "Add or edit your paintings and illustrations. Drag & drop your artwork photo, add a title, and click Save."
+    description: "Add, edit, or reorder your paintings and illustrations. Drag & drop your artwork photo, add a title, and click Save."
     folder: "src/content/artworks"
     media_folder: "/public/images/portfolio/artworks"
     public_folder: "/anjila/images/portfolio/artworks"
     create: true
+    reorder: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
@@ -168,6 +172,10 @@ collections:
       default:
         field: "order"
         direction: "ascending"
+    view_filters:
+      - label: "Featured on Homepage"
+        field: "featured"
+        pattern: true
     fields:
       - label: "Artwork Title"
         name: "title"
@@ -201,12 +209,12 @@ collections:
         required: false
         hint: "One tag per line, e.g. Oil Painting, Illustration."
 
-      - label: "Display Order"
-        name: "order"
-        widget: "number"
-        value_type: "int"
+      - label: "Show on Homepage"
+        name: "featured"
+        widget: "boolean"
         required: false
-        hint: "Optional. Smaller numbers appear first (1, 2, 3…). Leave blank to sort newest first."
+        default: false
+        hint: "Turn on to highlight this artwork on the homepage. Up to 2 featured artworks are shown (otherwise the first 2 by display order)."
 
   - name: "blog"
     label: "Blog"
@@ -221,7 +229,7 @@ collections:
     extension: "md"
     format: "frontmatter"
     thumbnail: "coverImage"
-    summary: "{{title}} — {{publishedAt}}"
+    summary: "{{title}} — {{publishedAt}}{{draft | ternary(' · Draft', '')}}"
     preview_path: "anjila/blog/{{slug}}/"
     sortable_fields:
       fields: ["publishedAt", "title"]
@@ -244,13 +252,17 @@ collections:
         widget: "string"
         hint: "Clear, editorial headline — e.g. Designing with Natural Light in Kathmandu Courtyards."
 
-      - label: "Publish Date"
-        name: "publishedAt"
-        widget: "datetime"
-        date_format: "YYYY-MM-DD"
-        time_format: false
-        format: "YYYY-MM-DD"
-        hint: "Posts are automatically sorted newest first."
+      - label: "Cover Photo"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Optional wide photo shown at the top of the post and on blog cards. Large photos are resized automatically."
+
+      - label: "Article Content"
+        name: "body"
+        widget: "markdown"
+        hint: "Write your post naturally. Use headings, quotes, lists, and drag & drop photos directly into the text."
 
       - label: "Short Summary"
         name: "excerpt"
@@ -259,25 +271,34 @@ collections:
         default: ""
         hint: "Optional 1–2 sentence preview shown on the Blog page and homepage. Leave blank to generate automatically from the opening paragraph."
 
-      - label: "Cover Photo"
-        name: "coverImage"
-        widget: "image"
-        required: false
-        choose_url: true
-        hint: "Optional wide photo shown at the top of the post and on blog cards. Large photos are resized automatically."
+      - label: "Publish Date"
+        name: "publishedAt"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Posts are automatically sorted newest first."
 
       - label: "Topics"
         name: "tags"
-        widget: "list"
+        widget: "select"
+        multiple: true
         required: false
-        hint: "One topic per line — e.g. Architecture, Interiors, Heritage, Process, Reflections."
+        options:
+          - "Architecture"
+          - "Interiors"
+          - "Heritage"
+          - "Residential"
+          - "Process"
+          - "Reflections"
+        hint: "Choose one or more topics for filtering on the Blog page."
 
       - label: "Highlight on Homepage"
         name: "featured"
         widget: "boolean"
         required: false
         default: false
-        hint: "Turn on to prioritize this post in the Latest from the Blog section on the homepage."
+        hint: "Turn on to prioritize this post in the Latest from the Blog section on the homepage (up to 3 posts are shown)."
 
       - label: "Save as Draft"
         name: "draft"
@@ -285,11 +306,6 @@ collections:
         required: false
         default: false
         hint: "Turn on to keep this post hidden from the live website while you are still working on it."
-
-      - label: "Article Content"
-        name: "body"
-        widget: "markdown"
-        hint: "Write your post naturally. Use headings, quotes, lists, and drag & drop photos directly into the text."
 
 singletons:
   - name: "homepage"
