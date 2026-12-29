@@ -9,9 +9,12 @@ function checkImage(filePath, val) {
   const trimmed = val.trim();
   if (!trimmed) return;
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return;
-  const rel = trimmed.startsWith("/images/")
-    ? trimmed
-    : `/images/portfolio/${trimmed}`;
+  const withoutBase = trimmed.startsWith("/anjila/")
+    ? trimmed.slice("/anjila".length)
+    : trimmed;
+  const rel = withoutBase.startsWith("/images/")
+    ? withoutBase
+    : `/images/portfolio/${withoutBase}`;
   const diskPath = path.join(root, "public", rel);
   if (!fs.existsSync(diskPath)) {
     errors.push(`Missing image asset referenced in ${filePath}: ${rel}`);

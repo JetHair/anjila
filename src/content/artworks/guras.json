@@ -3,8 +3,6 @@
   "title": "Guras",
   "description": "Oil on canvas",
   "year": 2026,
-  "tags": [
-    "Oil Painting"
-  ],
-  "image": "/images/portfolio/artworks/guras/artwork.jpg"
+  "tags": ["Oil Painting"],
+  "image": "/anjila/images/portfolio/artworks/guras/artwork.jpg"
 }

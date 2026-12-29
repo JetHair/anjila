@@ -11,7 +11,7 @@ logo:
   show_in_header: true
 
 media_folder: "public/images/portfolio"
-public_folder: "/images/portfolio"
+public_folder: "/anjila/images/portfolio"
 
 media_libraries:
   default:
@@ -36,14 +36,14 @@ collections:
     description: "Add, edit, or reorder your architecture and interior design projects. After clicking Save, your live site updates automatically in 1–2 minutes."
     folder: "src/content/projects"
     media_folder: "/public/images/portfolio/projects"
-    public_folder: "/images/portfolio/projects"
+    public_folder: "/anjila/images/portfolio/projects"
     create: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
     thumbnail: "coverImage"
     summary: "{{title}} ({{year}})"
-    preview_path: "projects/{{slug}}/"
+    preview_path: "anjila/projects/{{slug}}/"
     sortable_fields:
       fields: ["order", "year", "title"]
       default:
@@ -145,14 +145,14 @@ collections:
     description: "Add or edit your paintings and illustrations. Drag & drop your artwork photo, add a title, and click Save."
     folder: "src/content/artworks"
     media_folder: "/public/images/portfolio/artworks"
-    public_folder: "/images/portfolio/artworks"
+    public_folder: "/anjila/images/portfolio/artworks"
     create: true
     slug: "{{slug}}"
     extension: "json"
     format: "json"
     thumbnail: "image"
     summary: "{{title}} ({{year}})"
-    preview_path: "artworks/{{slug}}/"
+    preview_path: "anjila/artworks/{{slug}}/"
     sortable_fields:
       fields: ["order", "year", "title"]
       default:
@@ -205,14 +205,14 @@ collections:
     description: "Write architectural notes, project stories, and essays. Save as Draft while writing, then turn Draft off when you are ready to publish."
     folder: "src/content/blog"
     media_folder: "/public/images/portfolio/blog"
-    public_folder: "/images/portfolio/blog"
+    public_folder: "/anjila/images/portfolio/blog"
     create: true
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
     thumbnail: "coverImage"
     summary: "{{title}} — {{publishedAt}}"
-    preview_path: "blog/{{slug}}/"
+    preview_path: "anjila/blog/{{slug}}/"
     sortable_fields:
       fields: ["publishedAt", "title"]
       default:
@@ -287,7 +287,8 @@ singletons:
     icon: "home"
     file: "src/content/settings/homepage.json"
     media_folder: "/public/images/portfolio/hero"
-    public_folder: "/images/portfolio/hero"
+    public_folder: "/anjila/images/portfolio/hero"
+    preview_path: "anjila/"
     format: "json"
     fields:
       - label: "Main Headline"
@@ -312,7 +313,8 @@ singletons:
     icon: "person"
     file: "src/content/settings/about.json"
     media_folder: "/public/images/portfolio/about"
-    public_folder: "/images/portfolio/about"
+    public_folder: "/anjila/images/portfolio/about"
+    preview_path: "anjila/about/"
     format: "json"
     fields:
       - label: "Page Heading"

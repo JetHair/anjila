@@ -4,10 +4,7 @@
   "title": "Changunarayan Residence",
   "description": "Nala, Bhaktapur",
   "year": 2023,
-  "tags": [
-    "Residential",
-    "Architecture"
-  ],
-  "coverImage": "/images/portfolio/projects/changunarayan-residence/cover.jpg",
+  "tags": ["Residential", "Architecture"],
+  "coverImage": "/anjila/images/portfolio/projects/changunarayan-residence/cover.jpg",
   "contentSections": []
 }

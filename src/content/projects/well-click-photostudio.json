@@ -4,11 +4,8 @@
   "title": "Well Click Photostudio",
   "description": "New Baneshwor, Kathmandu",
   "year": 2026,
-  "tags": [
-    "Commercial",
-    "Interior"
-  ],
-  "coverImage": "/images/portfolio/projects/well-click-photostudio/cover.jpg",
+  "tags": ["Commercial", "Interior"],
+  "coverImage": "/anjila/images/portfolio/projects/well-click-photostudio/cover.jpg",
   "contentSections": [
     {
       "heading": "Design",
@@ -19,7 +16,7 @@
     {
       "heading": "Floor Plan",
       "text": "The floor plan is organized around two primary functional zones — the office area and the studio area — supported by ancillary spaces that enhance daily workflow and spatial efficiency.",
-      "image": "/images/portfolio/projects/well-click-photostudio/section-2.jpg",
+      "image": "/anjila/images/portfolio/projects/well-click-photostudio/section-2.jpg",
       "layout": "text-right"
     }
   ]

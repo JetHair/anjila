@@ -4,10 +4,7 @@
   "title": "Neoclassical Residence",
   "description": "Imadol, Nepal",
   "year": 2026,
-  "tags": [
-    "Residential",
-    "Architecture"
-  ],
-  "coverImage": "/images/portfolio/projects/neo-classical-residence/cover.jpg",
+  "tags": ["Residential", "Architecture"],
+  "coverImage": "/anjila/images/portfolio/projects/neo-classical-residence/cover.jpg",
   "contentSections": []
 }

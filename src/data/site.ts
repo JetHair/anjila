@@ -137,7 +137,12 @@ export async function getImageDimensions(
   const up = rawUploaded?.trim();
   if (!up || up.startsWith("http://") || up.startsWith("https://")) return null;
 
-  const rel = up.startsWith("/") ? up : `/images/portfolio/${up}`;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const stripped =
+    base && up.startsWith(`${base}/`) ? up.slice(base.length) : up;
+  const rel = stripped.startsWith("/")
+    ? stripped
+    : `/images/portfolio/${stripped}`;
   if (dimensionCache.has(rel)) {
     return dimensionCache.get(rel) ?? null;
   }

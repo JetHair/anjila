@@ -2,7 +2,7 @@
 title: "Designing with Daylight and Courtyards in the Kathmandu Valley"
 publishedAt: "2026-12-20"
 excerpt: "How traditional courtyard proportions, filtered light, and passive ventilation continue to inform contemporary residential design across Nepal."
-coverImage: "/images/portfolio/projects/house-and-its-courtyard/cover.jpg"
+coverImage: "/anjila/images/portfolio/projects/house-and-its-courtyard/cover.jpg"
 tags:
   - Architecture
   - Heritage

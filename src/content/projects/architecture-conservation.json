@@ -4,11 +4,8 @@
   "title": "Architecture Conservation",
   "description": "Conservation of Guitol, Lalitpur",
   "year": 2023,
-  "tags": [
-    "Conservation",
-    "Academic"
-  ],
-  "coverImage": "/images/portfolio/projects/architecture-conservation/cover.jpg",
+  "tags": ["Conservation", "Academic"],
+  "coverImage": "/anjila/images/portfolio/projects/architecture-conservation/cover.jpg",
   "contentSections": [
     {
       "heading": "Conservation of Guitol, Lalitpur",

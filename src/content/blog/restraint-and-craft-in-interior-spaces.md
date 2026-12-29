@@ -2,7 +2,7 @@
 title: "Restraint and Craft in Contemporary Interior Spaces"
 publishedAt: "2026-12-10"
 excerpt: "Why editing away visual noise allows local craftsmanship, warm textures, and thoughtful proportions to take center stage."
-coverImage: "/images/portfolio/projects/bebo-interior/cover.jpg"
+coverImage: "/anjila/images/portfolio/projects/bebo-interior/cover.jpg"
 tags:
   - Interiors
   - Process
