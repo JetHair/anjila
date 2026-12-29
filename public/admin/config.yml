@@ -198,6 +198,89 @@ collections:
         required: false
         hint: "Optional. Smaller numbers appear first (1, 2, 3…). Leave blank to sort newest first."
 
+  - name: "blog"
+    label: "Blog"
+    label_singular: "Post"
+    icon: "article"
+    description: "Write architectural notes, project stories, and essays. Save as Draft while writing, then turn Draft off when you are ready to publish."
+    folder: "src/content/blog"
+    media_folder: "/public/images/portfolio/blog"
+    public_folder: "/images/portfolio/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    thumbnail: "coverImage"
+    summary: "{{title}} — {{publishedAt}}"
+    preview_path: "blog/{{slug}}/"
+    sortable_fields:
+      fields: ["publishedAt", "title"]
+      default:
+        field: "publishedAt"
+        direction: "descending"
+    view_filters:
+      - label: "Published"
+        field: "draft"
+        pattern: false
+      - label: "Drafts"
+        field: "draft"
+        pattern: true
+      - label: "Featured on Homepage"
+        field: "featured"
+        pattern: true
+    fields:
+      - label: "Post Title"
+        name: "title"
+        widget: "string"
+        hint: "Clear, editorial headline — e.g. Designing with Natural Light in Kathmandu Courtyards."
+
+      - label: "Publish Date"
+        name: "publishedAt"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Posts are automatically sorted newest first."
+
+      - label: "Short Summary"
+        name: "excerpt"
+        widget: "text"
+        required: false
+        default: ""
+        hint: "Optional 1–2 sentence preview shown on the Blog page and homepage. Leave blank to generate automatically from the opening paragraph."
+
+      - label: "Cover Photo"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        choose_url: true
+        hint: "Optional wide photo shown at the top of the post and on blog cards. Large photos are resized automatically."
+
+      - label: "Topics"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "One topic per line — e.g. Architecture, Interiors, Heritage, Process, Reflections."
+
+      - label: "Highlight on Homepage"
+        name: "featured"
+        widget: "boolean"
+        required: false
+        default: false
+        hint: "Turn on to prioritize this post in the Latest from the Blog section on the homepage."
+
+      - label: "Save as Draft"
+        name: "draft"
+        widget: "boolean"
+        required: false
+        default: false
+        hint: "Turn on to keep this post hidden from the live website while you are still working on it."
+
+      - label: "Article Content"
+        name: "body"
+        widget: "markdown"
+        hint: "Write your post naturally. Use headings, quotes, lists, and drag & drop photos directly into the text."
+
 singletons:
   - name: "homepage"
     label: "Homepage"

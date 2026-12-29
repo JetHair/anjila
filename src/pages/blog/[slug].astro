@@ -1,0 +1,78 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { AnimatedBlogDetail } from '../../components/motion/AnimatedDetail';
+import {
+  deriveExcerpt,
+  estimateReadingTime,
+  formatBlogDate,
+  getPublishedBlogEntries,
+} from '../../data/blog';
+import {
+  formatTags,
+  getImageDimensions,
+  resolveMedia,
+  withBase,
+} from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedBlogEntries();
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: index > 0 ? posts[index - 1] : null,
+      nextPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+
+const coverSrc = resolveMedia(data.coverImage, data.coverImageUrl);
+const coverDims = await getImageDimensions(data.coverImage);
+const cleanTags = formatTags(data.tags);
+const formattedDate = formatBlogDate(data.publishedAt);
+const readingTime = estimateReadingTime(post.body);
+const explicitExcerpt = data.excerpt.trim();
+const seoDescription =
+  deriveExcerpt(data.excerpt, post.body, 160) ||
+  `${data.title} — Journal entry by Anjila Khadka`;
+---
+
+<Layout title={data.title} description={seoDescription} ogImage={coverSrc || undefined}>
+  <AnimatedBlogDetail
+    client:load
+    backHref={withBase('/blog/')}
+    title={data.title}
+    excerpt={explicitExcerpt}
+    publishedAt={data.publishedAt.toISOString()}
+    formattedDate={formattedDate}
+    readingTime={readingTime}
+    tags={cleanTags}
+    coverSrc={coverSrc}
+    coverWidth={coverDims?.width}
+    coverHeight={coverDims?.height}
+    prevPost={
+      prevPost
+        ? {
+            href: withBase(`/blog/${prevPost.id}/`),
+            title: prevPost.data.title,
+          }
+        : null
+    }
+    nextPost={
+      nextPost
+        ? {
+            href: withBase(`/blog/${nextPost.id}/`),
+            title: nextPost.data.title,
+          }
+        : null
+    }
+  >
+    <Content />
+  </AnimatedBlogDetail>
+</Layout>

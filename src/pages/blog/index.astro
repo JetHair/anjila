@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnimatedBlogGallery from '../../components/motion/AnimatedBlogGallery';
+import styles from '../../styles/Blog.module.css';
+import { getPublishedBlogCards } from '../../data/blog';
+
+const posts = await getPublishedBlogCards();
+const allTags = Array.from(new Set(posts.flatMap((p) => p.tags))).sort();
+const allYears = Array.from(new Set(posts.map((p) => p.year))).sort(
+  (a, b) => b - a,
+);
+---
+
+<Layout
+  title="Blog"
+  description="Journal, architectural essays, and studio reflections by Anjila Khadka — notes on space, natural light, heritage conservation, and design process."
+>
+  <div class={styles.blogContainer}>
+    <header class={styles.header}>
+      <p class={styles.eyebrow}>Journal & Notes</p>
+      <h1 class={styles.blogTitle}>Blog</h1>
+      <p class={styles.subtitle}>
+        Reflections on architecture, interior craft, heritage spaces, and the
+        quiet details that shape how we inhabit our surroundings.
+      </p>
+    </header>
+
+    <AnimatedBlogGallery
+      client:load
+      posts={posts}
+      allTags={allTags}
+      allYears={allYears}
+    />
+  </div>
+</Layout>

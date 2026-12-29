@@ -22,6 +22,21 @@ const safeYear = z.preprocess((val) => {
   return Number.isFinite(num) ? Math.trunc(num) : new Date().getFullYear();
 }, z.number().int());
 
+const safeDate = z.preprocess((val) => {
+  if (val instanceof Date && !Number.isNaN(val.getTime())) return val;
+  if (typeof val === "string" || typeof val === "number") {
+    const parsed = new Date(val);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+  return new Date();
+}, z.date());
+
+const safeBoolean = z
+  .boolean()
+  .nullable()
+  .optional()
+  .transform((v) => Boolean(v));
+
 const safeStringArray = z
   .array(z.string().nullable().optional())
   .nullable()
@@ -78,6 +93,20 @@ const artworks = defineCollection({
   }),
 });
 
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string(),
+    publishedAt: safeDate,
+    excerpt: safeString(""),
+    coverImage: z.string().nullable().optional(),
+    coverImageUrl: z.string().nullable().optional(),
+    tags: safeStringArray,
+    featured: safeBoolean,
+    draft: safeBoolean,
+  }),
+});
+
 const linkItemSchema = z.object({
   label: safeString(""),
   url: safeString(""),
@@ -129,6 +158,7 @@ const aboutSettings = defineCollection({
 export const collections = {
   projects,
   artworks,
+  blog,
   siteSettings,
   homepageSettings,
   aboutSettings,

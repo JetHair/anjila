@@ -14,6 +14,7 @@ import {
   resolveMedia,
   withBase,
 } from '../data/site';
+import { getPublishedBlogCards } from '../data/blog';
 
 const settings = await getSiteSettings();
 const { hero, about } = settings;
@@ -74,6 +75,11 @@ const artworks: ArtworkCardItem[] = await Promise.all(
     };
   }),
 );
+
+const allBlogPosts = await getPublishedBlogCards();
+const featuredBlogPosts = allBlogPosts.filter((p) => p.featured).slice(0, 3);
+const homeBlogPosts =
+  featuredBlogPosts.length > 0 ? featuredBlogPosts : allBlogPosts.slice(0, 3);
 ---
 
 <Layout ogImage={bgUrl}>
@@ -94,6 +100,9 @@ const artworks: ArtworkCardItem[] = await Promise.all(
     projectsHref={withBase('/projects/')}
     artworks={artworks}
     artworksHref={withBase('/artworks/')}
+    blogPosts={homeBlogPosts}
+    totalBlogCount={allBlogPosts.length}
+    blogHref={withBase('/blog/')}
     statement={
       about.tagline ||
       'Designing calm, context-sensitive architecture and interiors across Nepal.'

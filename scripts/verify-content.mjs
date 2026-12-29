@@ -91,6 +91,42 @@ if (about) {
   checkImage(aboutFile, about.portraitImage);
 }
 
+const blogDir = path.join(root, "src", "content", "blog");
+if (fs.existsSync(blogDir)) {
+  const mdFiles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
+  for (const file of mdFiles) {
+    const full = path.join(blogDir, file);
+    const raw = fs.readFileSync(full, "utf-8");
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) {
+      errors.push(`Missing YAML frontmatter in ${full}`);
+      continue;
+    }
+    const fm = fmMatch[1];
+    const getField = (name) => {
+      const m = fm.match(new RegExp(`^${name}:\\s*(.*)$`, "m"));
+      if (!m) return "";
+      return m[1].trim().replace(/^["']|["']$/g, "");
+    };
+    const title = getField("title");
+    if (!title) {
+      errors.push(`Missing title in ${full}`);
+    }
+    const publishedAt = getField("publishedAt");
+    if (publishedAt && Number.isNaN(new Date(publishedAt).getTime())) {
+      errors.push(`Invalid publishedAt date in ${full}: ${publishedAt}`);
+    }
+    checkImage(full, getField("coverImage"));
+
+    const body = raw.slice(fmMatch[0].length);
+    for (const imgMatch of body.matchAll(
+      /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+    )) {
+      checkImage(full, imgMatch[1]);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(
     "Content verification failed:\n" + errors.map((e) => ` - ${e}`).join("\n"),
