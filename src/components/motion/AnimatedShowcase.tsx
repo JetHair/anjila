@@ -16,6 +16,7 @@ export interface ProjectCardItem {
   title: string;
   description: string;
   year: number;
+  formattedDate: string;
   tags: string[];
   imageSrc: string;
   width?: number;
@@ -27,6 +28,7 @@ export interface ArtworkCardItem {
   href: string;
   title: string;
   year: number;
+  formattedDate: string;
   tags: string[];
   imageSrc: string;
   width?: number;
@@ -79,7 +81,9 @@ export function SpotlightProjectCard({
               loading={priority ? "eager" : "lazy"}
               decoding="async"
             />
-            <span className={projectCardStyles.yearBadge}>{item.year}</span>
+            <span className={projectCardStyles.yearBadge}>
+              {item.formattedDate}
+            </span>
           </div>
           <div className={projectCardStyles.info}>
             <h3 className={projectCardStyles.title}>{item.title}</h3>
@@ -146,7 +150,7 @@ export function SpotlightArtworkCard({ item }: { item: ArtworkCardItem }) {
           <div className={artworkCardStyles.overlay}>
             <h3 className={artworkCardStyles.title}>{item.title}</h3>
             <p className={artworkCardStyles.meta}>
-              {item.year}
+              {item.formattedDate}
               {item.tags.length > 0 ? ` • ${item.tags.join(" / ")}` : ""}
             </p>
           </div>

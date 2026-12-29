@@ -42,10 +42,10 @@ collections:
     extension: "json"
     format: "json"
     thumbnail: "coverImage"
-    summary: "{{title}} ({{year}})"
+    summary: "{{title}} — {{date}}"
     preview_path: "anjila/projects/{{slug}}/"
     sortable_fields:
-      fields: ["order", "year", "title"]
+      fields: ["order", "date", "title"]
       default:
         field: "order"
         direction: "ascending"
@@ -73,13 +73,13 @@ collections:
         default: ""
         hint: "Shown under the title, e.g. Bungamati, Nepal"
 
-      - label: "Year"
-        name: "year"
-        widget: "number"
-        value_type: "int"
-        default: 2026
-        min: 1990
-        max: 2100
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Project completion or publication date."
 
       - label: "Categories"
         name: "tags"
@@ -151,10 +151,10 @@ collections:
     extension: "json"
     format: "json"
     thumbnail: "image"
-    summary: "{{title}} ({{year}})"
+    summary: "{{title}} — {{date}}"
     preview_path: "anjila/artworks/{{slug}}/"
     sortable_fields:
-      fields: ["order", "year", "title"]
+      fields: ["order", "date", "title"]
       default:
         field: "order"
         direction: "ascending"
@@ -170,13 +170,13 @@ collections:
         choose_url: true
         hint: "Drag & drop your artwork image here. Large photos are optimized automatically."
 
-      - label: "Year"
-        name: "year"
-        widget: "number"
-        value_type: "int"
-        default: 2026
-        min: 1990
-        max: 2100
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        hint: "Date the artwork was created."
 
       - label: "Medium or Story"
         name: "description"

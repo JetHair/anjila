@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { AnimatedArtworkDetail } from '../../components/motion/AnimatedDetail';
 import {
+  formatFullDate,
   formatTags,
   getImageDimensions,
   resolveMedia,
@@ -14,7 +15,7 @@ export async function getStaticPaths() {
     const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
     const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
     if (orderA !== orderB) return orderA - orderB;
-    return b.data.year - a.data.year;
+    return b.data.date.getTime() - a.data.date.getTime();
   });
 
   return artworks.map((artwork, index) => ({
@@ -32,12 +33,13 @@ const { data } = artwork;
 const imageSrc = resolveMedia(data.image, data.imageUrl);
 const dims = await getImageDimensions(data.image);
 const cleanTags = formatTags(data.tags);
+const formattedDate = formatFullDate(data.date);
 ---
 
 <Layout
   title={data.title}
   description={
-    data.description || `${data.title} (${data.year}) — Artwork by Anjila Khadka`
+    data.description || `${data.title} (${formattedDate}) — Artwork by Anjila Khadka`
   }
   ogImage={imageSrc}
 >
@@ -45,7 +47,7 @@ const cleanTags = formatTags(data.tags);
     client:load
     backHref={withBase('/artworks/')}
     title={data.title}
-    year={data.year}
+    formattedDate={formattedDate}
     tags={cleanTags}
     description={data.description}
     imageSrc={imageSrc}

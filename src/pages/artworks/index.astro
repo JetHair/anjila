@@ -7,6 +7,7 @@ import {
 } from '../../components/motion/AnimatedShowcase';
 import styles from '../../styles/ArtworkPage.module.css';
 import {
+  formatFullDate,
   formatTags,
   getImageDimensions,
   resolveMedia,
@@ -17,7 +18,7 @@ const rawArtworks = (await getCollection('artworks')).sort((a, b) => {
   const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
   const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) return orderA - orderB;
-  return b.data.year - a.data.year;
+  return b.data.date.getTime() - a.data.date.getTime();
 });
 
 const artworks: ArtworkCardItem[] = await Promise.all(
@@ -28,6 +29,7 @@ const artworks: ArtworkCardItem[] = await Promise.all(
       href: withBase(`/artworks/${artwork.id}/`),
       title: artwork.data.title,
       year: artwork.data.year,
+      formattedDate: formatFullDate(artwork.data.date),
       tags: formatTags(artwork.data.tags),
       imageSrc: resolveMedia(artwork.data.image, artwork.data.imageUrl),
       width: dims?.width,

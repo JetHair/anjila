@@ -5,6 +5,7 @@ import AnimatedProjectsGallery from '../../components/motion/AnimatedProjectsGal
 import type { ProjectCardItem } from '../../components/motion/AnimatedShowcase';
 import styles from '../../styles/Projects.module.css';
 import {
+  formatShortDate,
   formatTags,
   getImageDimensions,
   resolveMedia,
@@ -15,7 +16,7 @@ const rawProjects = (await getCollection('projects')).sort((a, b) => {
   const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
   const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) return orderA - orderB;
-  return b.data.year - a.data.year;
+  return b.data.date.getTime() - a.data.date.getTime();
 });
 
 const projects: ProjectCardItem[] = await Promise.all(
@@ -27,6 +28,7 @@ const projects: ProjectCardItem[] = await Promise.all(
       title: project.data.title,
       description: project.data.description,
       year: project.data.year,
+      formattedDate: formatShortDate(project.data.date),
       tags: formatTags(project.data.tags),
       imageSrc: resolveMedia(
         project.data.coverImage,

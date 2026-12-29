@@ -52,6 +52,14 @@ for (const col of ["projects", "artworks"]) {
       errors.push(`Missing title in ${full}`);
     }
     if (
+      data.date !== undefined &&
+      data.date !== null &&
+      data.date !== "" &&
+      Number.isNaN(new Date(data.date).getTime())
+    ) {
+      errors.push(`Invalid date in ${full}: ${data.date}`);
+    }
+    if (
       data.year !== undefined &&
       data.year !== null &&
       data.year !== "" &&

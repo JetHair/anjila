@@ -33,6 +33,28 @@ export function resolveMedia(
   return withBase(`/images/portfolio/${up}`);
 }
 
+const FULL_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+export function formatFullDate(date: Date): string {
+  return FULL_DATE_FORMATTER.format(date);
+}
+
+export function formatShortDate(date: Date): string {
+  return SHORT_DATE_FORMATTER.format(date);
+}
+
 export function formatTags(tags?: string[] | null): string[] {
   if (!tags) return [];
   return tags

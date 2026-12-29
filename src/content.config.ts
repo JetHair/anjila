@@ -14,14 +14,6 @@ const safeOptionalInt = z.preprocess((val) => {
   return Number.isFinite(num) ? Math.trunc(num) : undefined;
 }, z.number().int().optional());
 
-const safeYear = z.preprocess((val) => {
-  if (val === "" || val === null || val === undefined) {
-    return new Date().getFullYear();
-  }
-  const num = typeof val === "number" ? val : Number(val);
-  return Number.isFinite(num) ? Math.trunc(num) : new Date().getFullYear();
-}, z.number().int());
-
 const safeDate = z.preprocess((val) => {
   if (val instanceof Date && !Number.isNaN(val.getTime())) return val;
   if (typeof val === "string" || typeof val === "number") {
@@ -57,40 +49,74 @@ const sectionSchema = z.object({
     .transform((v) => v ?? "full-width"),
 });
 
+const safeOptionalDate = z.preprocess((val) => {
+  if (val === "" || val === null || val === undefined) return undefined;
+  if (val instanceof Date && !Number.isNaN(val.getTime())) return val;
+  if (typeof val === "string" || typeof val === "number") {
+    const parsed = new Date(val);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+  return undefined;
+}, z.date().optional());
+
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/projects" }),
-  schema: z.object({
-    order: safeOptionalInt,
-    featured: z
-      .boolean()
-      .nullable()
-      .optional()
-      .transform((v) => Boolean(v)),
-    title: z.string(),
-    description: safeString(""),
-    year: safeYear,
-    tags: safeStringArray,
-    coverImage: z.string().nullable().optional(),
-    coverImageUrl: z.string().nullable().optional(),
-    contentSections: z
-      .array(sectionSchema)
-      .nullable()
-      .optional()
-      .transform((v) => v ?? []),
-  }),
+  schema: z
+    .object({
+      order: safeOptionalInt,
+      featured: z
+        .boolean()
+        .nullable()
+        .optional()
+        .transform((v) => Boolean(v)),
+      title: z.string(),
+      description: safeString(""),
+      date: safeOptionalDate,
+      year: safeOptionalInt,
+      tags: safeStringArray,
+      coverImage: z.string().nullable().optional(),
+      coverImageUrl: z.string().nullable().optional(),
+      contentSections: z
+        .array(sectionSchema)
+        .nullable()
+        .optional()
+        .transform((v) => v ?? []),
+    })
+    .transform((data) => {
+      const resolvedDate =
+        data.date ??
+        new Date(Date.UTC(data.year ?? new Date().getUTCFullYear(), 0, 1));
+      return {
+        ...data,
+        date: resolvedDate,
+        year: data.year ?? resolvedDate.getUTCFullYear(),
+      };
+    }),
 });
 
 const artworks = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/artworks" }),
-  schema: z.object({
-    order: safeOptionalInt,
-    title: z.string(),
-    description: safeString(""),
-    year: safeYear,
-    tags: safeStringArray,
-    image: z.string().nullable().optional(),
-    imageUrl: z.string().nullable().optional(),
-  }),
+  schema: z
+    .object({
+      order: safeOptionalInt,
+      title: z.string(),
+      description: safeString(""),
+      date: safeOptionalDate,
+      year: safeOptionalInt,
+      tags: safeStringArray,
+      image: z.string().nullable().optional(),
+      imageUrl: z.string().nullable().optional(),
+    })
+    .transform((data) => {
+      const resolvedDate =
+        data.date ??
+        new Date(Date.UTC(data.year ?? new Date().getUTCFullYear(), 0, 1));
+      return {
+        ...data,
+        date: resolvedDate,
+        year: data.year ?? resolvedDate.getUTCFullYear(),
+      };
+    }),
 });
 
 const blog = defineCollection({

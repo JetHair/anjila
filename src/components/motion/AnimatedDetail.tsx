@@ -145,7 +145,7 @@ function MotionLightbox({
 interface AnimatedProjectDetailProps {
   backHref: string;
   title: string;
-  year: number;
+  formattedDate: string;
   description: string;
   tags: string[];
   coverSrc: string;
@@ -159,7 +159,7 @@ interface AnimatedProjectDetailProps {
 export function AnimatedProjectDetail({
   backHref,
   title,
-  year,
+  formattedDate,
   description,
   tags,
   coverSrc,
@@ -239,8 +239,8 @@ export function AnimatedProjectDetail({
           <h1 className={projectStyles.title}>{title}</h1>
           <div className={projectStyles.metaBar}>
             <span className={projectStyles.metaItem}>
-              <span className={projectStyles.metaLabel}>Year</span>
-              <span>{year}</span>
+              <span className={projectStyles.metaLabel}>Date</span>
+              <span>{formattedDate}</span>
             </span>
             {description && (
               <span className={projectStyles.metaItem}>
@@ -414,7 +414,7 @@ export function AnimatedProjectDetail({
 interface AnimatedArtworkDetailProps {
   backHref: string;
   title: string;
-  year: number;
+  formattedDate: string;
   tags: string[];
   description: string;
   imageSrc: string;
@@ -427,7 +427,7 @@ interface AnimatedArtworkDetailProps {
 export function AnimatedArtworkDetail({
   backHref,
   title,
-  year,
+  formattedDate,
   tags,
   description,
   imageSrc,
@@ -437,7 +437,7 @@ export function AnimatedArtworkDetail({
   nextArtwork,
 }: AnimatedArtworkDetailProps) {
   const slides: LightboxSlide[] = imageSrc
-    ? [{ src: imageSrc, caption: `${title} (${year})` }]
+    ? [{ src: imageSrc, caption: `${title} — ${formattedDate}` }]
     : [];
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
@@ -465,7 +465,7 @@ export function AnimatedArtworkDetail({
         >
           <h1 className={artworkStyles.title}>{title}</h1>
           <p className={artworkStyles.meta}>
-            {year}
+            {formattedDate}
             {tags.length > 0 ? ` • ${tags.join(" / ")}` : ""}
           </p>
         </motion.header>

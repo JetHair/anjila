@@ -8,6 +8,8 @@ import {
   type ProjectCardItem,
 } from '../components/motion/AnimatedShowcase';
 import {
+  formatFullDate,
+  formatShortDate,
   formatTags,
   getImageDimensions,
   getSiteSettings,
@@ -24,7 +26,7 @@ const allProjects = (await getCollection('projects')).sort((a, b) => {
   const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
   const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) return orderA - orderB;
-  return b.data.year - a.data.year;
+  return b.data.date.getTime() - a.data.date.getTime();
 });
 
 const featuredSlice = allProjects.filter((p) => p.data.featured).slice(0, 4);
@@ -40,6 +42,7 @@ const featuredProjects: ProjectCardItem[] = await Promise.all(
       title: project.data.title,
       description: project.data.description,
       year: project.data.year,
+      formattedDate: formatShortDate(project.data.date),
       tags: formatTags(project.data.tags),
       imageSrc: resolveMedia(
         project.data.coverImage,
@@ -56,7 +59,7 @@ const rawArtworks = (await getCollection('artworks'))
     const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
     const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
     if (orderA !== orderB) return orderA - orderB;
-    return b.data.year - a.data.year;
+    return b.data.date.getTime() - a.data.date.getTime();
   })
   .slice(0, 2);
 
@@ -68,6 +71,7 @@ const artworks: ArtworkCardItem[] = await Promise.all(
       href: withBase(`/artworks/${artwork.id}/`),
       title: artwork.data.title,
       year: artwork.data.year,
+      formattedDate: formatFullDate(artwork.data.date),
       tags: formatTags(artwork.data.tags),
       imageSrc: resolveMedia(artwork.data.image, artwork.data.imageUrl),
       width: dims?.width,
