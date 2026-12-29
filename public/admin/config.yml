@@ -26,9 +26,15 @@ media_libraries:
           height: 2400
   stock_assets:
     providers: []
+  image_creation:
+    methods:
+      - camera
+      - screenshot
+      - qr_code
 
 editor:
   preview: false
+  assistant: false
 
 collections:
   - name: "projects"
@@ -64,7 +70,7 @@ collections:
       - label: "Cover Photo"
         name: "coverImage"
         widget: "image"
-        required: false
+        required: true
         choose_url: true
         hint: "Main photo shown on the Projects page and top of this project. Drag & drop an image — large photos are resized automatically."
 
@@ -168,7 +174,7 @@ collections:
       - label: "Artwork Photo"
         name: "image"
         widget: "image"
-        required: false
+        required: true
         choose_url: true
         hint: "Drag & drop your artwork image here. Large photos are optimized automatically."
 

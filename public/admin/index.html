@@ -154,7 +154,7 @@
     </style>
   </head>
   <body>
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script src="https://unpkg.com/@sveltia/cms@5.26.2/dist/sveltia-cms.js"></script>
 
     <button
       id="cms-help-trigger"
@@ -303,61 +303,93 @@
             });
         };
 
-        const AI_OR_STOCK_TEXT =
-          /\b(AI|OpenAI|Anthropic|Google\s+Gemini|Gemini\s+API|Pexels|Pixabay)\b/;
         const AI_ICON_NAMES = new Set([
           'auto_awesome',
           'smart_toy',
           'psychology',
           'wand_stars',
         ]);
+        const SETTINGS_AI_HEADINGS =
+          /^(AI|Default Model for (Images|SEO)|AI Service API Keys|Your Own Models|Stock Photo Service API Keys)$/i;
+        const DIALOG_AI_CONTROL_TEXT =
+          /^(AI|Generate .+ with AI|Generate All with AI)$/i;
 
         const hideAiAndStockUi = (root) => {
-          const controls = root.querySelectorAll?.(
-            'button, [role="menuitem"], [role="tab"], [role="option"]',
-          );
-          controls?.forEach((el) => {
-            if (el.id?.startsWith('cms-help-')) return;
-            const label = [
-              el.getAttribute('aria-label') || '',
-              el.getAttribute('title') || '',
-              el.textContent || '',
-            ].join(' ');
-            const hasAiIcon = Array.from(
-              el.querySelectorAll('.icon, [class*="icon"], .material-symbols-outlined'),
-            ).some((ic) => AI_ICON_NAMES.has((ic.textContent || '').trim()));
+          // 1. Hide any "Generate with AI" button identified by Sveltia's sparkle icon
+          root
+            .querySelectorAll?.('button .sui.icon.material-symbols-outlined')
+            .forEach((iconEl) => {
+              if (AI_ICON_NAMES.has((iconEl.textContent || '').trim())) {
+                const btn = iconEl.closest('button');
+                if (btn && !btn.id?.startsWith('cms-help-')) {
+                  btn.setAttribute('data-inloop-hidden', 'true');
+                }
+              }
+            });
 
-            if (hasAiIcon || AI_OR_STOCK_TEXT.test(label)) {
-              el.setAttribute('data-inloop-hidden', 'true');
-            }
-          });
+          // 2. Scope text-based AI & stock-photo hiding strictly to CMS dialogs
+          //    (Settings / Preferences / Image Metadata) so user entries are never affected.
+          root.querySelectorAll?.('[role="dialog"]').forEach((dialog) => {
+            if (dialog.id === 'cms-help-dialog') return;
 
-          root.querySelectorAll?.('section, fieldset').forEach((sec) => {
-            const heading = sec.querySelector(':scope > h2, :scope > h3, :scope > h4, :scope > header, :scope > legend');
-            if (heading && AI_OR_STOCK_TEXT.test(heading.textContent || '')) {
-              sec.setAttribute('data-inloop-hidden', 'true');
-            }
+            dialog
+              .querySelectorAll('[role="tab"], [role="menuitem"], button')
+              .forEach((el) => {
+                const text = (el.textContent || '').trim();
+                const ariaLabel = (el.getAttribute('aria-label') || '').trim();
+                if (
+                  DIALOG_AI_CONTROL_TEXT.test(text) ||
+                  DIALOG_AI_CONTROL_TEXT.test(ariaLabel)
+                ) {
+                  el.setAttribute('data-inloop-hidden', 'true');
+                }
+              });
+
+            dialog.querySelectorAll('section').forEach((sec) => {
+              const heading = sec.querySelector(':scope > h2, :scope > h3, :scope > h4');
+              if (
+                heading &&
+                SETTINGS_AI_HEADINGS.test((heading.textContent || '').trim())
+              ) {
+                sec.setAttribute('data-inloop-hidden', 'true');
+              }
+            });
           });
         };
 
-        const syncAll = () => {
-          syncLogos();
-          replaceBrandText(document.body);
-          hideAiAndStockUi(document.body);
+        let rafId = 0;
+        const scheduleSync = () => {
+          if (rafId) return;
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            syncLogos();
+            replaceBrandText(document.body);
+            hideAiAndStockUi(document.body);
+          });
         };
 
-        const observer = new MutationObserver(() => syncAll());
+        const observer = new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            if (m.type === 'attributes') {
+              scheduleSync();
+              return;
+            }
+            if (m.addedNodes.length > 0) {
+              scheduleSync();
+              return;
+            }
+          }
+        });
         observer.observe(document.documentElement, {
           attributes: true,
           attributeFilter: ['data-theme', 'class'],
           childList: true,
           subtree: true,
-          characterData: true,
         });
 
         darkMedia.addEventListener?.('change', syncLogos);
-        window.addEventListener('DOMContentLoaded', syncAll);
-        syncAll();
+        window.addEventListener('DOMContentLoaded', scheduleSync);
+        scheduleSync();
       })();
     </script>
   </body>
