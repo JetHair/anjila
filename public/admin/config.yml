@@ -4,7 +4,7 @@ backend:
   branch: main
 
 site_url: "https://jethair.github.io/anjila/"
-display_url: "jethair.github.io/anjila"
+display_url: "https://jethair.github.io/anjila/"
 
 logo:
   src: "/anjila/images/inloop-logo-light.png"
