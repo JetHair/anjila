@@ -7,7 +7,7 @@ site_url: "https://jethair.github.io/anjila/"
 display_url: "jethair.github.io/anjila"
 
 logo:
-  src: "/anjila/image.png"
+  src: "/anjila/images/inloop-logo-light.png"
   show_in_header: true
 
 media_folder: "public/images/portfolio"

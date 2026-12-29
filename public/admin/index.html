@@ -4,9 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Edit Portfolio — Anjila Khadka</title>
-    <link rel="icon" href="/anjila/image.png" />
+    <title>InLoop Nepal — Portfolio CMS</title>
+    <link rel="icon" href="/anjila/images/inloop-logo-light.png" />
     <style>
+      img[src*="inloop-logo-"] {
+        object-fit: contain !important;
+      }
+
       #cms-help-trigger {
         position: fixed;
         right: 18px;
@@ -243,6 +247,75 @@
         dialog.addEventListener('click', (event) => {
           if (event.target === dialog) dialog.close();
         });
+      })();
+
+      (function () {
+        const LIGHT_LOGO = '/anjila/images/inloop-logo-light.png';
+        const DARK_LOGO = '/anjila/images/inloop-logo-dark.png';
+        const BRAND_NAME = 'InLoop Nepal';
+        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const isDarkTheme = () => {
+          const theme = document.documentElement.dataset.theme;
+          if (theme === 'dark') return true;
+          if (theme === 'light') return false;
+          return darkMedia.matches;
+        };
+
+        const syncLogos = () => {
+          const targetSrc = isDarkTheme() ? DARK_LOGO : LIGHT_LOGO;
+          document.querySelectorAll('img[src*="inloop-logo-"]').forEach((img) => {
+            if (img.getAttribute('src') !== targetSrc) {
+              img.setAttribute('src', targetSrc);
+            }
+            if (img.alt && /sveltia/i.test(img.alt)) {
+              img.alt = BRAND_NAME;
+            }
+          });
+        };
+
+        const replaceBrandText = (root) => {
+          if (document.title && /sveltia\s*cms/i.test(document.title)) {
+            document.title = document.title.replace(/sveltia\s*cms/gi, BRAND_NAME);
+          }
+
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.nodeValue && /sveltia\s*cms/i.test(node.nodeValue)) {
+              node.nodeValue = node.nodeValue.replace(/sveltia\s*cms/gi, BRAND_NAME);
+            }
+          }
+
+          root
+            .querySelectorAll?.('[aria-label*="Sveltia" i], [title*="Sveltia" i], [alt*="Sveltia" i]')
+            .forEach((el) => {
+              for (const attr of ['aria-label', 'title', 'alt']) {
+                const val = el.getAttribute(attr);
+                if (val && /sveltia\s*cms/i.test(val)) {
+                  el.setAttribute(attr, val.replace(/sveltia\s*cms/gi, BRAND_NAME));
+                }
+              }
+            });
+        };
+
+        const syncAll = () => {
+          syncLogos();
+          replaceBrandText(document.body);
+        };
+
+        const observer = new MutationObserver(() => syncAll());
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme', 'class'],
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+
+        darkMedia.addEventListener?.('change', syncLogos);
+        window.addEventListener('DOMContentLoaded', syncAll);
+        syncAll();
       })();
     </script>
   </body>
