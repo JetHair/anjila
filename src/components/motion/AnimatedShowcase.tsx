@@ -1,5 +1,3 @@
-import type { MouseEvent } from "react";
-import { useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import homeStyles from "../../styles/Home.module.css";
 import projectCardStyles from "../../styles/ProjectCard.module.css";
@@ -44,31 +42,14 @@ export function SpotlightProjectCard({
   item: ProjectCardItem;
   priority?: boolean;
 }) {
-  const [spot, setSpot] = useState({ x: 50, y: 50 });
-
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
-
   return (
     <motion.div
       className={extraStyles.cardMotionWrap}
-      onMouseMove={onMove}
-      whileHover={{ y: -6 }}
-      whileTap={{ scale: 0.99 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.995 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
     >
-      <div
-        className={extraStyles.cardSpotlight}
-        style={{
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(112, 87, 63, 0.11), transparent 65%)`,
-        }}
-        aria-hidden="true"
-      />
+      <div className={extraStyles.cardSpotlight} aria-hidden="true" />
       <a href={item.href} className={homeStyles.cardLink}>
         <article className={projectCardStyles.card}>
           <div className={projectCardStyles.imageContainer}>
@@ -109,31 +90,14 @@ export function SpotlightProjectCard({
 }
 
 export function SpotlightArtworkCard({ item }: { item: ArtworkCardItem }) {
-  const [spot, setSpot] = useState({ x: 50, y: 50 });
-
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
-
   return (
     <motion.div
       className={extraStyles.cardMotionWrap}
-      onMouseMove={onMove}
-      whileHover={{ y: -6 }}
-      whileTap={{ scale: 0.99 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.995 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
     >
-      <div
-        className={extraStyles.cardSpotlight}
-        style={{
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(112, 87, 63, 0.11), transparent 65%)`,
-        }}
-        aria-hidden="true"
-      />
+      <div className={extraStyles.cardSpotlight} aria-hidden="true" />
       <a href={item.href} className={artworkCardStyles.cardLink}>
         <article className={artworkCardStyles.card}>
           <div className={artworkCardStyles.imageContainer}>
@@ -167,31 +131,14 @@ export function SpotlightBlogCard({
   item: BlogCardItem;
   priority?: boolean;
 }) {
-  const [spot, setSpot] = useState({ x: 50, y: 50 });
-
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
-
   return (
     <motion.div
       className={extraStyles.cardMotionWrap}
-      onMouseMove={onMove}
-      whileHover={{ y: -6 }}
-      whileTap={{ scale: 0.99 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.995 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
     >
-      <div
-        className={extraStyles.cardSpotlight}
-        style={{
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(112, 87, 63, 0.11), transparent 65%)`,
-        }}
-        aria-hidden="true"
-      />
+      <div className={extraStyles.cardSpotlight} aria-hidden="true" />
       <a href={item.href} className={homeStyles.cardLink}>
         <article className={blogCardStyles.card}>
           {item.imageSrc && (

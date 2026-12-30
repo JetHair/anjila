@@ -1,12 +1,7 @@
-import { useRef } from 'react';
-import {
-  MotionConfig,
-  motion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import homeStyles from '../../styles/Home.module.css';
-import extraStyles from '../../styles/MotionExtras.module.css';
+import { useRef, type MouseEvent } from "react";
+import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
+import homeStyles from "../../styles/Home.module.css";
+import extraStyles from "../../styles/MotionExtras.module.css";
 
 interface AnimatedHeroProps {
   eyebrow: string;
@@ -30,19 +25,39 @@ export default function AnimatedHero({
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ['start start', 'end start'],
+    offset: ["start start", "end start"],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
 
   const words = title.trim().split(/\s+/);
 
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    el.dataset.cursorActive = "true";
+  };
+
+  const handleMouseLeave = () => {
+    const el = heroRef.current;
+    if (!el) return;
+    el.dataset.cursorActive = "false";
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={heroRef} className={homeStyles.hero}>
+      <section
+        ref={heroRef}
+        className={homeStyles.hero}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
         <motion.div
           className={homeStyles.heroBackground}
           style={{
@@ -55,6 +70,19 @@ export default function AnimatedHero({
           transition={{ duration: 1.35, ease: EASE }}
           aria-hidden="true"
         />
+        <div className={homeStyles.heroColorMask} aria-hidden="true">
+          <motion.div
+            className={homeStyles.heroBackgroundColor}
+            style={{
+              backgroundImage: `url('${bgUrl}')`,
+              y: bgY,
+              scale: bgScale,
+            }}
+            initial={{ scale: 1.09 }}
+            animate={{ scale: 1.03 }}
+            transition={{ duration: 1.35, ease: EASE }}
+          />
+        </div>
         <div className={homeStyles.heroScrim} aria-hidden="true" />
 
         <motion.div
@@ -63,8 +91,8 @@ export default function AnimatedHero({
         >
           <motion.p
             className={homeStyles.eyebrow}
-            initial={{ opacity: 0, y: 14, letterSpacing: '0.32em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.24em' }}
+            initial={{ opacity: 0, y: 14, letterSpacing: "0.32em" }}
+            animate={{ opacity: 1, y: 0, letterSpacing: "0.24em" }}
             transition={{ duration: 0.75, delay: 0.08, ease: EASE }}
           >
             {eyebrow}
@@ -75,8 +103,8 @@ export default function AnimatedHero({
               <span key={`${word}-${idx}`} className={extraStyles.wordWrap}>
                 <motion.span
                   className={extraStyles.wordInner}
-                  initial={{ y: '108%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
+                  initial={{ y: "108%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
                   transition={{
                     duration: 0.85,
                     delay: 0.18 + idx * 0.09,
@@ -109,7 +137,7 @@ export default function AnimatedHero({
               className={homeStyles.ctaPrimary}
               whileHover={{ y: -3, scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              transition={{ type: "spring", stiffness: 420, damping: 24 }}
             >
               Explore Projects <span aria-hidden="true">→</span>
             </motion.a>
@@ -118,7 +146,7 @@ export default function AnimatedHero({
               className={homeStyles.ctaSecondary}
               whileHover={{ y: -3, scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              transition={{ type: "spring", stiffness: 420, damping: 24 }}
             >
               About the Practice
             </motion.a>
@@ -136,11 +164,11 @@ export default function AnimatedHero({
           <div className={extraStyles.scrollLineWrap}>
             <motion.div
               className={extraStyles.scrollLine}
-              animate={{ y: ['-100%', '200%'] }}
+              animate={{ y: ["-100%", "200%"] }}
               transition={{
                 duration: 1.8,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
               }}
             />
           </div>

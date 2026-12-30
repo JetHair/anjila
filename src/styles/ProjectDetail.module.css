@@ -8,28 +8,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 1.75rem;
   transition: color 0.2s ease;
 }
 
 .backLink:hover {
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .header {
   margin-bottom: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 3.35rem);
-  font-weight: 500;
-  line-height: 1.12;
-  color: var(--ink);
+  font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
   margin: 0 0 1rem;
 }
 
@@ -38,55 +43,54 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 .metaItem {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .metaLabel {
-  font-size: 0.74rem;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .tagRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 6px;
 }
 
 .tag {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  padding: 0.24rem 0.65rem;
-  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 8px;
 }
 
 .coverButton {
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
   overflow: hidden;
-  background: var(--surface-alt);
+  background: var(--bg-tertiary);
   cursor: zoom-in;
   margin-bottom: 3.5rem;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .coverButton:hover {
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .coverImage {
@@ -95,6 +99,14 @@
   max-height: 76vh;
   object-fit: cover;
   display: block;
+  filter: var(--img-filter);
+  transition:
+    transform 0.4s var(--img-ease),
+    filter 0.4s var(--img-ease);
+}
+
+.coverButton:hover .coverImage {
+  filter: grayscale(0%) contrast(1);
 }
 
 .sections {
@@ -142,51 +154,58 @@
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
   overflow: hidden;
-  background: var(--surface-alt);
+  background: var(--bg-tertiary);
   cursor: zoom-in;
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .sectionImageBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .sectionImage {
   width: 100%;
   height: auto;
   display: block;
+  filter: var(--img-filter);
+  transition:
+    transform 0.4s var(--img-ease),
+    filter 0.4s var(--img-ease);
+}
+
+.sectionImageBtn:hover .sectionImage {
+  filter: grayscale(0%) contrast(1);
 }
 
 .sectionBody {
-  max-width: 65ch;
+  max-width: 60ch;
 }
 
 .sectionHeading {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  font-weight: 500;
-  color: var(--ink);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   margin: 0 0 0.85rem;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .sectionText {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
   margin: 0;
 }
 
 .zoomHint {
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   text-align: right;
   margin: -2.75rem 0 3rem;
 }
@@ -195,7 +214,7 @@
 .pager {
   margin-top: 5rem;
   padding-top: 2.25rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-hairline);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
@@ -204,20 +223,19 @@
 .pagerLink {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
   text-decoration: none;
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-primary);
   transition:
     border-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s ease;
 }
 
 .pagerLink:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--bg-secondary);
 }
 
 .pagerNext {
@@ -226,18 +244,19 @@
 }
 
 .pagerLabel {
-  font-size: 0.74rem;
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .pagerTitle {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {

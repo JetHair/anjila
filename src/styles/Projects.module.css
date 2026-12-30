@@ -11,26 +11,29 @@
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--accent);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
   font-weight: 600;
   margin: 0 0 0.6rem;
 }
 
 .projectsTitle {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.5rem);
-  font-weight: 500;
-  color: var(--ink);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
   margin: 0 0 0.75rem;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .subtitle {
-  color: var(--ink-secondary);
-  font-size: 0.98rem;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -42,41 +45,14 @@
   gap: 1rem 1.5rem;
   padding: 1.25rem 0;
   margin-bottom: 2.25rem;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .filterGroup {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.filterBtn {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 0.45rem 1rem;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.filterBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.filterBtn[aria-pressed='true'] {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  gap: 6px;
 }
 
 .metaControls {
@@ -87,18 +63,27 @@
 
 .yearSelect {
   font-family: var(--font-sans);
-  font-size: 0.84rem;
-  color: var(--ink);
-  background-color: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 9999px;
-  padding: 0.45rem 0.95rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 8px 14px;
   cursor: pointer;
 }
 
+.yearSelect:hover {
+  border-color: var(--border-strong);
+}
+
 .countLabel {
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -121,10 +106,10 @@
 .emptyState {
   text-align: center;
   padding: 4rem 1.5rem;
-  color: var(--ink-muted);
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
 }
 
 .emptyState[hidden] {

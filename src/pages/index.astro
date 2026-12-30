@@ -92,7 +92,7 @@ const homeBlogPosts =
   featuredBlogPosts.length > 0 ? featuredBlogPosts : allBlogPosts.slice(0, 3);
 ---
 
-<Layout ogImage={bgUrl}>
+<Layout ogImage={bgUrl} overlayHeader>
   <AnimatedHero
     client:load
     eyebrow={settings.siteSubtitle}

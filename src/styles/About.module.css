@@ -11,26 +11,28 @@
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--accent);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
   font-weight: 600;
   margin: 0 0 0.65rem;
 }
 
 .aboutTitle {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.5rem);
-  font-weight: 500;
-  color: var(--ink);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
   margin: 0 0 1rem;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .tagline {
-  font-size: 1.1rem;
-  color: var(--ink-secondary);
+  font-size: 15px;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.65;
 }
@@ -56,19 +58,23 @@
   width: 240px;
   height: 240px;
   object-fit: cover;
-  border-radius: 9999px;
-  border: 4px solid var(--surface);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-hairline);
+  filter: var(--img-filter);
+  transition: filter 0.4s var(--img-ease);
+}
+
+.aboutImage:hover {
+  filter: grayscale(0%) contrast(1);
 }
 
 .aboutContent {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  font-size: 1.03rem;
-  color: var(--ink-secondary);
-  line-height: 1.8;
-  max-width: 68ch;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 60ch;
   margin: 0 auto;
 }
 
@@ -88,18 +94,20 @@
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
   padding: 2rem;
 }
 
 .panelTitle {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 500;
-  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .bulletList {
@@ -108,46 +116,48 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 
 .bulletList li {
   position: relative;
-  padding-left: 1.15rem;
-  color: var(--ink-secondary);
-  font-size: 0.96rem;
+  padding-left: 1rem;
+  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 .bulletList li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
-  top: 0.65rem;
-  width: 6px;
-  height: 1.5px;
-  background-color: var(--accent);
+  top: 0.55rem;
+  width: 4px;
+  height: 4px;
+  background-color: var(--text-primary);
 }
 
 .chipList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 8px;
 }
 
 .chip {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--ink);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border);
-  padding: 0.45rem 0.9rem;
-  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 7px 12px;
 }
 
+/* Dark-Mode Inverted Contact Card (#111111) */
 .contactCard {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--dark-bg-primary);
+  color: var(--dark-text-primary);
+  border: 1px solid var(--dark-bg-primary);
   padding: 2.5rem;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -157,37 +167,41 @@
 
 .contactHeading {
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--ink);
-  margin: 0 0 0.6rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dark-text-primary);
+  margin: 0 0 0.65rem;
 }
 
 .contactText {
-  color: var(--ink-secondary);
-  margin: 0 0 1.25rem;
-  font-size: 0.96rem;
+  color: var(--dark-text-secondary);
+  margin: 0 0 1.5rem;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .emailBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--dark-text-primary);
+  color: var(--dark-bg-primary);
+  border: 1px solid var(--dark-text-primary);
   text-decoration: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
-  font-size: 0.9rem;
+  padding: 13px 24px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   transition:
     background-color 0.2s ease,
-    transform 0.2s ease;
+    color 0.2s ease;
 }
 
 .emailBtn:hover {
-  background-color: var(--accent-dark);
-  transform: translateY(-2px);
+  background-color: transparent;
+  color: var(--dark-text-primary);
 }
 
 .linksList {
@@ -201,30 +215,31 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1.15rem;
+  background: var(--dark-bg-secondary);
+  border: 1px solid var(--dark-border-hairline);
+  padding: 0.9rem 1.15rem;
   text-decoration: none;
   transition:
     border-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s ease;
 }
 
 .linkCard:hover {
-  border-color: var(--accent);
-  transform: translateX(3px);
+  border-color: var(--dark-text-primary);
+  background: #222222;
 }
 
 .linkLabel {
+  font-size: 11px;
   font-weight: 600;
-  color: var(--ink);
-  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark-text-primary);
 }
 
 .linkHandle {
-  color: var(--ink-muted);
-  font-size: 0.86rem;
+  color: var(--dark-text-secondary);
+  font-size: 12px;
 }
 
 @media (max-width: 768px) {

@@ -1,6 +1,6 @@
 .footer {
-  border-top: 1px solid var(--border);
-  background-color: var(--surface);
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-secondary);
   margin-top: 5rem;
 }
 
@@ -15,35 +15,40 @@
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2.5rem;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .brandName {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
   margin: 0 0 0.35rem;
 }
 
 .brandSub {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
+  font-size: 13px;
+  color: var(--text-secondary);
   margin: 0 0 0.75rem;
 }
 
 .location {
-  font-size: 0.85rem;
-  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   margin: 0;
 }
 
 .colHeading {
-  font-size: 0.75rem;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-  margin: 0 0 0.9rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
   font-weight: 600;
 }
 
@@ -53,18 +58,20 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .linkList a {
   text-decoration: none;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-size: 13px;
   transition: color 0.2s ease;
 }
 
 .linkList a:hover {
-  color: var(--accent);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .bottom {
@@ -74,25 +81,32 @@
   flex-wrap: wrap;
   gap: 1rem;
   padding-top: 1.5rem;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .cmsLink {
   text-decoration: none;
-  color: var(--ink-muted);
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 9999px;
-  font-size: 0.76rem;
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   transition:
+    background-color 0.2s ease,
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
 .cmsLink:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--dark-bg-primary);
+  color: var(--dark-text-primary);
+  border-color: var(--dark-bg-primary);
 }
 
 @media (max-width: 768px) {
